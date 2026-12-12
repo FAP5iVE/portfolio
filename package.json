@@ -1,0 +1,18 @@
+{
+  "name": "fap5ive-site",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal portfolio, CV and blog for Fyaupi Guthrie Mwenelupembe. Static HTML built by one small Node script.",
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "html-validate": "11.28.0",
+    "lightningcss": "1.33.0",
+    "marked": "18.4.1",
+    "playwright-core": "1.66.0",
+    "sharp": "0.35.6"
+  }
+}
