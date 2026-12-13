@@ -14,8 +14,8 @@
   },
   "contact": {
     "email": "fyaupig@gmail.com",
-    "phone": null,
-    "whatsapp": null,
+    "phone": "+265 991 974 388",
+    "whatsapp": "+265 991 974 388",
     "postal": null
   },
   "education": [
@@ -191,13 +191,17 @@
       "version": "0.2",
       "date": "2026-12-13",
       "note": "Skills list extended: TypeScript, Next.js, PostgreSQL, Firestore, Git, Python, Kotlin, ESP32-C3 and RFID."
+    },
+    {
+      "version": "0.3",
+      "date": "2026-12-13",
+      "note": "Phone and WhatsApp number added."
     }
   ],
   "openItems": [
     "summary: you write this. Two or three plain sentences, no banned words. The old CVs say 'Dedicated', 'committed to continuous learning' and 'challenging role'; none of that carries over.",
     "Skills carried over without evidence on the site yet: Photoshop, MATLAB, Proteus, Cisco routers. Keep or cut.",
     "St John's Hospital: confirm the 'pivotal role in the LAN' line (see the confirm note).",
-    "Phone and WhatsApp: your decision (Master Plan section 11, item 7). Left null.",
     "Postal address (C/O MUBAS) left out on purpose. Say if you want it back.",
     "'Masambiro Private Secondary School': your CVs write 'Masambiro p.v.t.'. I expanded it. Confirm the official name.",
     "Skills 'source' tags and 'confirm' notes are for you. The build script will strip them from the public page.",

@@ -3,17 +3,19 @@
   "alternateName": "FAP5iVE",
   "handle": "FAP5iVE",
   "language": "en",
-  "url": null,
+  "url": "https://portfolio.fyaupipembe.workers.dev",
   "launched": false,
   "identity": "Electronics and computer engineer building software and systems for Malawian institutions.",
   "jobTitle": "Electronics and computer engineer",
   "github": "https://github.com/FAP5iVE",
-  "linkedin": null,
+  "linkedin": "https://www.linkedin.com/in/fyaupi-guthrie-mwenelupembe",
   "email": "fyaupig@gmail.com",
-  "whatsapp": null,
+  "whatsapp": "265991974388",
   "timezone": "CAT (UTC+2)",
   "strip": {
     "build": "School and college systems, access control and automation, ICT infrastructure, backend and data systems.",
     "now": "Building SMS Malawi, a school management system. The live demo is the first case study."
-  }
+  },
+  "phone": "+265991974388",
+  "portraitAlt": "Fyaupi Mwenelupembe in a navy suit, white shirt and red tartan tie, standing outdoors with trees blurred behind him."
 }

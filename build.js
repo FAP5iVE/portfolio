@@ -63,7 +63,7 @@ export async function build({ root = '.', out = 'dist', drafts = false, strict =
   const imageHtml = (href, alt, file) => {
     const e = images[href];
     if (!e) throw new Error(`${file}: image "${href}" not found in assets/img/src/.`);
-    return picture(e, alt);
+    return picture(e, alt, { sizes: '(min-width: 44rem) 40rem, calc(100vw - 2rem)' });
   };
   const needsMark = (h) => h.replace(/\[NEEDS:([^\]]*)\]/g, '<span class="needs">[NEEDS:$1]</span>');
 
@@ -111,7 +111,7 @@ export async function build({ root = '.', out = 'dist', drafts = false, strict =
   const nav = (url) => NAV.map(([label, href]) => `<li><a href="${href}"${url.startsWith(href) ? ' aria-current="page"' : ''}>${label}</a></li>`).join('');
   const wrap = (p, body) => {
     const html = render(tpl.base, {
-      lang: site.language, title: p.title, description: p.description, siteName: site.name, timezone: site.timezone, github: site.github,
+      lang: site.language, title: p.title, description: p.description, siteName: site.name, timezone: site.timezone, github: site.github, linkedinItem: site.linkedin ? `<li><a href="${esc(site.linkedin)}" rel="me noopener">LinkedIn</a></li>` : '',
       canonical: site.launched && p.indexable ? `<link rel="canonical" href="${esc(base + p.url)}">` : '',
       robots: site.launched ? '' : '<meta name="robots" content="noindex, nofollow">',
       preloads: [...(p.preload === 'display' ? ['archivo-display.woff2'] : []), 'archivo-ui.woff2', ...(/class="(prose|cv)/.test(body) ? ['source-serif-roman.woff2'] : [])].map((f) => `<link rel="preload" href="${fontMap[f]}" as="font" type="font/woff2" crossorigin>`).join('\n'), css: cssHashed, js: jsHashed,

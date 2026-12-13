@@ -1,13 +1,13 @@
-# FAP5iVE portfolio: Milestone 1
+# FAP5iVE portfolio: Milestone 2 (delta)
 
-13 December 2026. The build, the design system, the home page and the page templates. Phase 1 of the Master Plan, plus the part of Phase 2 that does not need your photos or your writing.
+13 December 2026. Your photos, your contact details, and the first drafts of About, Hire and the SMS Malawi case study.
 
-The site builds and previews now. It is deliberately not launchable yet: every page you have to write still has a `[NEEDS: ...]` marker, and the build refuses to launch until they are gone.
+This zip holds only new and changed files. Milestone 1 is the base; everything not listed in `MANIFEST.md` is unchanged.
 
 ## Apply it
 
-1. Unzip this file into your `portfolio` folder. Replace files when asked. (It has no wrapper folder, so the files land in the right places.)
-2. In that folder, in a terminal:
+1. Unzip into your `portfolio` folder, replacing files when asked. No wrapper folder, so everything lands in place.
+2. In a terminal in that folder:
 
 ```
 $ npm run build
@@ -15,64 +15,58 @@ $ npm test
 $ npm run dev
 ```
 
-`npm run build` should end with `Built 8 pages` and three warnings. `npm test` should report 26 passing. `npm run dev` serves http://localhost:8787 with the draft case studies included. You do not need `npm install` again: the packages did not change.
+   `npm run build` ends with `Built 9 pages` and warnings about the two missing CV PDFs (Milestone 3), one word in the CV, and the remaining `[NEEDS: ...]` markers. `npm test` reports 26 passing. The first build takes about 20 seconds because it encodes the photos; later builds take under a second. `npm run dev` serves http://localhost:8787.
 
-3. Save it to GitHub:
+3. Save and publish:
 
 ```
-git add -A
-git commit -m "Milestone 1: build, design system, home"
-git push
+$ git add -A
+$ git commit -m "Milestone 2: photos, contact details, About, Hire, SMS Malawi drafts"
+$ git push
 ```
 
-4. Deploy: `docs/SETUP.md` Part F, the Cloudflare steps. Send me the address it gives you.
+   Cloudflare rebuilds from the push. Check https://portfolio.fyaupipembe.workers.dev about a minute later. The site is still marked `noindex`, so search engines will not list it.
 
-## What is in it
+## What changed
 
-- `build.js` and `tools/`: the build. Markdown and JSON in, static pages out, with hashed CSS and font file names, a Content-Security-Policy, sitemap, RSS, structured data and page weights in every footer.
-- `templates/`, `assets/css/`, `assets/js/`: the home, work, case study, writing, post, About, Hire, CV, colophon and 404 pages. Day and Night themes.
-- `assets/fonts/`: the five font files, 125,384 bytes in total, with their licence.
-- `content/`: About and Hire with questions for you to answer; four draft case studies and one draft post with the headings the plan asks for.
-- `test/`: 26 checks. `.github/workflows/check.yml` runs them, plus Lighthouse, on every push.
-- `lab/`: the Night palette comparison (`night-options.png`) and the scripts that made it.
-- `docs/DESIGN.md`, `docs/DECISIONS.md`: the design system and the reasons for every choice. D11 is the Night theme decision.
+- **Hero portrait.** The navy suit photo, cropped to 4:5 around your face. 21 KB on a desktop screen (AVIF), 9 KB on a small phone. Alt text is in `data/site.json`.
+- **About.** The Geek Quest MW 2026 photo, cropped square. All image metadata, including any GPS position, is stripped before the photos enter the repository.
+- **Contact.** Phone and WhatsApp +265 991 974 388, LinkedIn in the footer and on the Hire page, the workers.dev address in `data/site.json`. The number appears in the hero, on Hire, and in `data/cv.json` for the CV PDFs.
+- **Hire.** Reply time written as: within an hour on working days, Monday to Friday, 08:00 to 17:00 Central Africa Time, otherwise the next working morning. Change it if it is not what you will keep to.
+- **SMS Malawi** is now published on the preview site (it was a draft), so Hire can link to it. It still carries visible `[NEEDS: ...]` markers, which show in red.
+- **Build.** Encoded photos are cached, so builds and tests stay fast (D22). Tests updated for the case study no longer being a draft.
 
-## Measured
+14 `[NEEDS: ...]` markers remain. Launching is blocked until they are gone.
 
-| What | Result |
-| --- | --- |
-| Tests | 26 of 26 pass: unit, HTML validity, axe accessibility in both themes at desktop and phone, size budgets, build rules |
-| Lighthouse, mobile, throttled (home, Work, About, CV) | Performance 100, accessibility 100, best practices 100 |
-| Lighthouse SEO | 63, because the site is set to `noindex` until launch. This is the one expected miss. |
-| Layout shift | 0 on About and CV, 0 to 0.03 on home, 0 on Work (limit for "good" is 0.1) |
-| Largest content paint | 0.8 s on every page tested |
-| Page weight | Home 43 KB, Work 38 KB, prose pages about 73 KB |
-| CSS, script, fonts | 3.1 KB, 0.6 KB, 125.4 KB (budgets 25, 10, 130) |
-| Name fit | Fills 96 to 100 percent of the column at 320, 390, 768, 1024, 1440 and 1920 px |
+## Things to know
 
-Lighthouse ran in Chrome on a local server, not on Cloudflare, so real-network numbers can differ.
+- **Your phone number is now in a public repository and on a public page.** That was your decision, and `docs/DECISIONS.md` D14 says how to undo it: set `phone` and `whatsapp` to `null` in `data/site.json`. Referee details are in neither file.
+- **Lines I wrote that are interpretation, not fact from your CV.** Confirm or change each before launch: the paragraph on About beginning "Those three jobs have one thing in common"; "The model explains, the code decides" in the case study (I inferred it from "Gemini as a narration layer"); the monitoring description; the three-line trade-off on typed fines.
+- **Not verified:** the GitHub Actions run and the Cloudflare rebuild; whether the SMS Malawi repository is public (the case study links to it).
 
-## Changes from the plan, now applied
+## Questions for you
 
-Workers static assets with a `wrangler.jsonc` (D1). Fonts instanced to 125 KB (D8). Night theme: soldermask green and gold, chosen from four rendered options (D11, `lab/night-options.png`). Line on the home page is your handle as a UART signal (D15). Name is about 45 px on phones, not 64, because the longest line physically cannot be larger (D16). CSP and cached assets (D17). Noindex until launch (D18). Page weight in footers (D19). A stale CV PDF cannot ship, and banned words fail the build (earlier decisions D6, D10).
+Answer by number. Short answers are fine; I will turn them into prose in your voice.
 
-## Not checked
+**About**
+1. Which town or city are you based in, and do you want it on the page?
+2. Where heading: which of these are truly yours? (a) Systems for places with weak or costly internet: SMS Malawi on free hosting, with the NCHE application online only. (b) Embedded access control: ESP32-C3 and RFID. (c) Operating system fundamentals: Baremetal OS in C. Pick one or two and say what you want to study.
+3. What I believe: pick three or rewrite them. Each ties to something you built. (a) A language model should explain a decision, never make it. (b) A school system should never charge a family a number nobody checked. (c) A free-tier limit is a design constraint, not an excuse. (d) Log every machine you own; an inventory is the cheapest security you can buy.
+4. What did you do at Geek Quest MW 2026: attend, speak, compete, volunteer?
 
-- The GitHub Actions workflow and the Lighthouse step in it. I have not run them; your first push will. If the Lighthouse step fails on something odd, send me the log.
-- The Cloudflare deploy.
-- A screen reader. Axe covers the mechanical rules only.
-- Real photos. The hero shows its colour block until `assets/img/src/portrait.jpg` exists.
+**Hire**
+5. Smart Door and Fan: what does it do today, in one sentence, and is it an idea, a prototype or in use?
+6. PaStage: what is it, and what problem does it solve?
+7. Is 5iveStack Labs registered, or a name you work under? I have only said "my company".
 
-## What I need from you
-
-1. A portrait for the hero (plan section 11, items 1 and 2), and the alt text for it.
-2. Your LinkedIn address.
-3. Phone or WhatsApp number on the site: yes or no.
-4. How fast you reply, for the Hire page.
-5. Your prose. `npm run build` prints how many `[NEEDS: ...]` markers remain (29 today). Start with About, "The short version", and the SMS Malawi case study; those two do the most for audiences 1 and 2.
-
-`data/cv.json` is in a public repository. It holds no phone numbers or referee details; the `openItems` notes in it are for you, and the site never shows them.
+**SMS Malawi**
+8. Why did you build it, and who first?
+9. What lives in Firestore, and why is it not in PostgreSQL?
+10. What are the three placement statuses?
+11. What do the integration tests cover, roughly how many are there, and what is not tested?
+12. The live demo address, the year you started, and whether the repository is public.
+13. Four to six screenshots from the demo (seed data only), and what you want each to show.
 
 ## Next
 
-Milestone 2: portrait in the hero, SMS Malawi case study with your screenshots, About and Hire with your words, and the motion pass. Milestone 3: the two CV PDFs and the print layout.
+When you answer these, I will write the final prose, remove the markers, and move to Milestone 3: the two CV PDFs. That milestone also needs the CV details settled: the St John's LAN line, and whether Photoshop, MATLAB, Proteus and Cisco routers stay.

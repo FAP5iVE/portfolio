@@ -68,9 +68,9 @@ Dynadot lists `.mw`, `.co.mw`, `.org.mw` and others at US$59.96 a year, renewal 
 
 Cloudflare's cookie-free web analytics is available later in the same account. Decide with real traffic in mind.
 
-## D14. Public contact: email only until you decide on a phone number
+## D14. Public contact: email, phone and WhatsApp (decided 13 Dec 2026)
 
-`cv.json` has `phone` and `whatsapp` as `null`.
+You chose to publish +265 991 974 388 for both calls and WhatsApp. The number is in `data/site.json` and `data/cv.json`, so it is also in the public repository and will be found by anyone who scrapes GitHub or the site. That is a real cost (spam calls, WhatsApp cold messages) and your call to make. To remove it later, set `phone` and `whatsapp` to `null` in `data/site.json`: the site drops every phone link by itself. Referees' details stay out of both files. The older text of this decision said email only; it is replaced.
 
 ## D15. The line on the home page is the handle sent as a serial signal
 
@@ -96,10 +96,14 @@ Each footer prints what that page costs to load: its HTML and the CSS, script an
 
 The plan lists them as optional motion. I left them out of Milestone 1 so the only animated moment is the line drawing once. They can be added in the motion pass (Milestone 2) once the case-study layout exists to animate between.
 
+## D21. Photos: which one, how cropped, and what is stripped
+
+The hero uses the navy-suit portrait, cropped to 4:5 around the face so the block beside the name is a tall portrait and not a square. It is the only photo with a plain, quiet background and a direct look, which is what the audiences who read About first (clients, scholarship panels) respond to. The Geek Quest MW 2026 photo is on About, cropped square. Both are re-encoded from your originals with all metadata removed, so GPS position, camera and time stamps do not reach the public repository or the site. The page-load cost of each at phone and desktop widths is in the footer figures. Photographs are all rights reserved (see `LICENSE`).
+
+## D22. Encoded images are cached
+
+AVIF encoding of two photographs at three widths took 19 seconds per build, and the test suite builds a dozen times. `tools/images.js` now stores each encoded file in `node_modules/.cache/` keyed by the source photo's content hash, so only a changed photo is re-encoded. Change `CACHE_VERSION` in that file if the encoder settings change. Cloudflare's build starts with an empty cache and pays the 19 seconds once per deploy.
+
 ## Open questions for you
 
-1. Portrait photographs (plan section 11, items 1 and 2). The hero shows the colour block until a photo is in `assets/img/src/portrait.jpg`, and `portraitAlt` is filled in `data/site.json`.
-2. Your LinkedIn address, for the structured data and the footer. Not published until you send it.
-3. Phone or WhatsApp number, yes or no.
-4. Reply time to state on the Hire page.
-5. The prose on About, Hire and each case study. Every blank is a `[NEEDS: ...]` marker with a question in it; the build counts them (29 today).
+See the questions at the end of the Milestone 2 README. The build counts the remaining `[NEEDS: ...]` markers.

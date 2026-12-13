@@ -1,8 +1,14 @@
 import sharp from 'sharp';
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { join, parse as parsePath } from 'node:path';
 import { esc } from './util.js';
+
+// Encoded files are kept here, keyed by the source file's content hash, so an unchanged photo is never encoded twice.
+// Change CACHE_VERSION when the encoder settings below change.
+const CACHE_VERSION = 'v1';
+const CACHE = fileURLToPath(new URL(`../node_modules/.cache/portfolio-images-${CACHE_VERSION}/`, import.meta.url));
 
 const WIDTHS = [480, 960, 1600];
 const FORMATS = [
@@ -26,8 +32,15 @@ export async function processImages(srcDir, outDir) {
     const entry = { width: meta.width, height: meta.height, files: [] };
     for (const w of WIDTHS.filter((w) => w <= meta.width).concat(meta.width < WIDTHS[0] ? [meta.width] : [])) {
       for (const [format, apply] of FORMATS) {
-        const out = await apply(sharp(buf).rotate().resize({ width: w })).toBuffer();
         const file = `${base}.${hash}-${w}.${format}`;
+        const cached = join(CACHE, file);
+        let out;
+        if (existsSync(cached)) out = readFileSync(cached);
+        else {
+          out = await apply(sharp(buf).rotate().resize({ width: w })).toBuffer();
+          mkdirSync(CACHE, { recursive: true });
+          writeFileSync(cached, out);
+        }
         writeFileSync(join(outDir, file), out);
         entry.files.push({ format, w, file, bytes: out.length });
       }

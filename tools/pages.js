@@ -6,6 +6,8 @@ import { publicCv, pdfName } from './cv.js';
 
 export const STATUS = { idea: 'Idea', prototype: 'Prototype', 'in use': 'In use', deployed: 'Deployed', archived: 'Archived' };
 export const KIND = { software: 'Software', embedded: 'Embedded', infrastructure: 'Infrastructure' };
+// "+265991974388" -> "+265 991 974 388", with non-breaking spaces so the number never wraps
+const showPhone = (p) => p.replace(/^\+(\d{3})(\d{3})(\d{3})(\d{3})$/, '+$1&nbsp;$2&nbsp;$3&nbsp;$4');
 const slug = (s) => s.replace(' ', '-');
 
 const line = ({ d, width, height }) =>
@@ -25,7 +27,7 @@ export function buildPages(ctx) {
   const portraitFile = Object.keys(images).find((f) => /^portrait\./.test(f));
   if (portraitFile && !site.portraitAlt) throw new Error('data/site.json: a portrait image exists, so "portraitAlt" needs real alt text.');
   const portrait = portraitFile ? picture(images[portraitFile], site.portraitAlt, { eager: true, sizes: '(min-width: 52rem) 26rem, 22rem' }) : '';
-  const reach = `<a href="mailto:${esc(site.email)}">${esc(site.email)}</a>${site.whatsapp ? `<br><a href="https://wa.me/${esc(site.whatsapp)}" rel="noopener">WhatsApp</a>` : ''}<br>Malawi, ${esc(site.timezone)}<br><button type="button" data-copy="${esc(site.email)}" hidden>Copy email</button>`;
+  const reach = `<a href="mailto:${esc(site.email)}">${esc(site.email)}</a>${site.phone ? `<br><a href="tel:${esc(site.phone)}">${showPhone(site.phone)}</a>` : ''}${site.whatsapp ? `<br><a href="https://wa.me/${esc(site.whatsapp)}" rel="noopener">WhatsApp</a>` : ''}<br>Malawi, ${esc(site.timezone)}<br><button type="button" data-copy="${esc(site.email)}" hidden>Copy email</button>`;
   add({
     url: '/', kind: 'home', preload: 'display',
     title: `${site.name}, electronics and computer engineer`,
@@ -70,7 +72,7 @@ export function buildPages(ctx) {
   }
 
   // Markdown pages: About and Hire
-  const reachBlock = `<h2>Contact</h2><p><a href="mailto:${esc(site.email)}">${esc(site.email)}</a>${site.whatsapp ? `, or <a href="https://wa.me/${esc(site.whatsapp)}" rel="noopener">WhatsApp</a>` : ''}. I work in ${esc(site.timezone)}.</p>`;
+  const reachBlock = `<h2>Contact</h2><ul><li>WhatsApp: <a href="https://wa.me/${esc(site.whatsapp)}" rel="noopener">${showPhone(site.phone)}</a></li><li>Phone: <a href="tel:${esc(site.phone)}">${showPhone(site.phone)}</a></li><li>Email: <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></li><li>LinkedIn: <a href="${esc(site.linkedin)}" rel="noopener">Fyaupi Guthrie Mwenelupembe</a></li></ul>`;
   for (const [key, extra] of [['about', ''], ['hire', reachBlock]]) {
     const pg = pages[key];
     add({ url: `/${key}/`, kind: key === 'about' ? 'about' : 'page', title: `${pg.title} | ${site.name}`, description: pg.summary, body: T('page', { title: pg.title, summary: pg.summary, body: pg.html + extra }) });

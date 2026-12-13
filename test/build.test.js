@@ -16,8 +16,9 @@ test('build: a normal build has no errors and makes every page type', async () =
   for (const p of ['index.html', 'work/index.html', 'writing/index.html', 'about/index.html', 'cv/index.html', 'hire/index.html', 'colophon/index.html', '404.html', 'feed.xml', 'robots.txt', '_headers']) {
     assert.ok(existsSync(join(root, 'dist', p)), `${p} exists`);
   }
-  assert.equal(existsSync(join(root, 'dist/work/sms-malawi/index.html')), false, 'drafts stay out of a normal build');
-  assert.match(read(root, 'index.html'), /Case studies are in progress/);
+  assert.equal(existsSync(join(root, 'dist/work/smart-door-and-fan/index.html')), false, 'drafts stay out of a normal build');
+  assert.ok(existsSync(join(root, 'dist/work/sms-malawi/index.html')), 'a case study with draft: false is published');
+  assert.match(read(root, 'index.html'), /href="\/work\/sms-malawi\/"/);
 });
 
 test('build: --drafts adds case studies and the post', async () => {
@@ -86,7 +87,7 @@ test('budgets: HTML under 30 KB, CSS under 25 KB, JS under 10 KB (Brotli)', asyn
 });
 
 test('launch: needs a real https url, fills the sitemap and canonical, and refuses leftover placeholders', async () => {
-  const bad = sandbox((r) => patchJson(r, 'data/site.json', (s) => { s.launched = true; }));
+  const bad = sandbox((r) => patchJson(r, 'data/site.json', (s) => { s.launched = true; s.url = null; }));
   await assert.rejects(build({ root: bad, quiet: true }), /"url" must be the https address/);
 
   const root = sandbox((r) => patchJson(r, 'data/site.json', (s) => { s.launched = true; s.url = 'https://example.org'; }));
