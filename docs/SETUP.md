@@ -67,22 +67,22 @@ $ git config --global init.defaultBranch main
 ## Part B. Create the repository
 
 1. On github.com, signed in as `FAP5iVE`, click New repository.
-2. Name: `portfolio` (change it if you prefer; use the same name below).
+2. Name: `portfolio`.
 3. Public. Leave "Add a README", ".gitignore" and "license" all unticked. The kit already has what is needed.
 4. Click Create repository. Leave the page open.
 
 ## Part C. Put the kit in the repository
 
-1. Unzip `fap5ive-site-m0.zip` somewhere you can find it, for example `Documents`. You get a folder `fap5ive-site-m0`.
+1. Unzip `fap5ive-site-m0.zip` somewhere you can find it, for example `Documents`. You get a folder `fap5ive-site-m0`. Rename it `portfolio` if you like; the name does not matter to Git.
 2. Open a terminal in that folder. On Windows: open the folder in File Explorer, click the address bar, type `powershell`, press Enter.
 3. Run:
 
 ```
-git init
-git add .
-git commit -m "Milestone 0: setup kit and master CV data"
-git remote add origin https://github.com/FAP5iVE/portfolio.git
-git push -u origin main
+$ git init
+$ git add .
+$ git commit -m "Milestone 0: setup kit and master CV data"
+$ git remote add origin https://github.com/FAP5iVE/portfolio.git
+$ git push -u origin main
 ```
 
 A browser window opens asking you to sign in to GitHub the first time. Approve it. You should see the files on your repository page after refreshing.
@@ -95,7 +95,7 @@ Still in the same folder:
 $ npm install
 ```
 
-You should see `added 60 packages`. This creates `node_modules/` (about 73 MB, ignored by Git) and `package-lock.json`. Then:
+You should see `added 27 packages` (the number can differ a little by operating system). This creates `node_modules/` (about 73 MB, ignored by Git) and `package-lock.json`. Then:
 
 ```
 $ npm ls --depth=0
@@ -113,19 +113,42 @@ $ git push
 
 If `sharp` fails to install, send me the full error text and your operating system. It is the only package with a native download that can fail on a restricted network.
 
-## Part E. Cloudflare (do this when I send Milestone 1)
+## Part E. Run it on your computer (Milestone 1 onwards)
 
-Milestone 1 contains the build script and a deployable blank site. Do this part then, not before.
+In the project folder:
+
+```
+$ npm run build
+```
+
+You should see `Built 8 pages into dist/`, three warnings (two about CV PDFs that arrive in Milestone 3, one about placeholders to fill), and no errors.
+
+```
+$ npm run dev
+```
+
+Open http://localhost:8787 in Chrome. This build includes the draft case studies and the draft post. Edit any file in `content/`, `templates/`, `assets/` or `data/` and the preview rebuilds. Press Ctrl+C to stop.
+
+```
+$ npm test
+```
+
+Runs 26 checks: unit tests, HTML validation, accessibility rules in both themes, size budgets, the build rules. It opens Chrome briefly. All 26 should pass. If Chrome is installed somewhere unusual, set `CHROME_PATH` to its file and run again.
+
+## Part F. Cloudflare (first deploy)
 
 1. Go to dash.cloudflare.com/sign-up. Enter your email and a password. Verify the email.
-2. In the dashboard, open Workers and Pages, then create a new application and choose to import a Git repository.
-3. Authorise Cloudflare's GitHub app for **only** the `site` repository, not all repositories.
-4. Build command: `npm run build`. Root directory: leave blank. The repository's `wrangler.jsonc` says where the built files are.
-5. Save and deploy. Cloudflare prints your free address when the build finishes. Open it.
+2. In the dashboard, open Workers and Pages, create a new application and choose to import a Git repository.
+3. Authorise Cloudflare's GitHub app for **only** the `portfolio` repository, not all repositories.
+4. Build command: `npm run build`. Deploy command: leave the default (`npx wrangler deploy`). Root directory: leave blank. The repository's `wrangler.jsonc` tells Cloudflare to serve the `dist/` folder.
+5. Save and deploy. When the build finishes Cloudflare shows your free `workers.dev` address. Open it. The site is set to `noindex`, so search engines ignore it until launch.
+6. Send me that address. I will put it in `data/site.json` before launch.
 
 Cloudflare renames menus now and then. If a label differs from the above, send me a screenshot and I will give you the exact click path.
 
-## Part F. At launch (Phase 5)
+If you prefer Pages to Workers, the same repository works: choose Pages instead, build command `npm run build`, output directory `dist`.
+
+## Part G. At launch (Phase 5)
 
 1. Google Search Console: search.google.com/search-console, add the site as a URL-prefix property, verify with the HTML tag method (I will put the tag in the template), submit `sitemap.xml`.
 2. Bing Webmaster Tools: bing.com/webmasters, sign in with a Microsoft account, choose Import from Google Search Console.

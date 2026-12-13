@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+{{{canonical}}}{{{robots}}}
+<meta name="color-scheme" content="light dark">
+{{{preloads}}}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{css}}">
+<link rel="alternate" type="application/rss+xml" title="Writing by {{siteName}}" href="/feed.xml">
+{{{social}}}
+<script>{{{themeScript}}}</script>
+{{{jsonld}}}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar wrap">
+  <a class="home" href="/"{{{homeCurrent}}}>{{siteName}}</a>
+  <nav aria-label="Main">
+    <ul>
+      {{{nav}}}
+      <li><button type="button" data-theme-toggle hidden>Night mode</button></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+{{{content}}}
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <p><strong>{{siteName}}</strong></p>
+      <p>Code: MIT licence. Text and photographs: all rights reserved.</p>
+      <p>{{timezone}}</p>
+    </div>
+    <ul>
+      <li><a href="/colophon/">Colophon</a></li>
+      <li><a href="/feed.xml">RSS feed</a></li>
+      <li><a href="{{github}}" rel="me noopener">GitHub</a></li>
+    </ul>
+    <p class="weight">This page: <span>{{{weight}}}</span> KB transferred</p>
+  </div>
+</footer>
+<script src="{{js}}" defer></script>
+</body>
+</html>

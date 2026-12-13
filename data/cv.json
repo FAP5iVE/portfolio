@@ -1,10 +1,9 @@
 {
   "meta": {
     "about": "Single source for the CV page and both PDFs. Built from the two CV files and the decisions in section 5 of the Master Plan. Text is yours, lightly cleaned (capitalisation, dates). Nothing here is invented.",
-    "version": "0.1",
+    "version": "0.2",
     "updated": "2026-12-12"
   },
-
   "person": {
     "name": "Fyaupi Guthrie Mwenelupembe",
     "alternateName": "FAP5iVE",
@@ -13,14 +12,12 @@
     "timezone": "CAT (UTC+2)",
     "summary": null
   },
-
   "contact": {
     "email": "fyaupig@gmail.com",
     "phone": null,
     "whatsapp": null,
     "postal": null
   },
-
   "education": [
     {
       "qualification": "Diploma in Electronics and Computer Engineering",
@@ -35,7 +32,6 @@
       "end": "2017"
     }
   ],
-
   "experience": [
     {
       "role": "Assistant Registration Officer (Intern)",
@@ -43,8 +39,14 @@
       "start": "2024-06-03",
       "end": "2024-08-30",
       "points": [
-        { "text": "Registered new citizens into the NRB database system.", "source": "cv2" },
-        { "text": "Edited citizens' information in the NRB system.", "source": "cv2" }
+        {
+          "text": "Registered new citizens into the NRB database system.",
+          "source": "cv2"
+        },
+        {
+          "text": "Edited citizens' information in the NRB system.",
+          "source": "cv2"
+        }
       ]
     },
     {
@@ -53,14 +55,38 @@
       "start": "2022-08-01",
       "end": "2024-04-30",
       "points": [
-        { "text": "Managed the ICT laboratory and its inventory logs, so every piece of equipment was tracked and accounted for.", "source": "both" },
-        { "text": "Gave daily technical support to staff and students, and worked as a part-time lecturer.", "source": "both" },
-        { "text": "Monitored and maintained the college network.", "source": "both" },
-        { "text": "Diagnosed, troubleshot and maintained computer systems.", "source": "cv2" },
-        { "text": "Installed and configured operating systems, applications, drivers and peripheral devices.", "source": "cv2" },
-        { "text": "Contributed to customising and deploying the DSpace web application, the college's digital repository.", "source": "both" },
-        { "text": "Completed training in teaching skills and methods.", "source": "cv2" },
-        { "text": "Helped expand the LAN and set up a new computer lab, including arranging and interconnecting the hardware.", "source": "both" }
+        {
+          "text": "Managed the ICT laboratory and its inventory logs, so every piece of equipment was tracked and accounted for.",
+          "source": "both"
+        },
+        {
+          "text": "Gave daily technical support to staff and students, and worked as a part-time lecturer.",
+          "source": "both"
+        },
+        {
+          "text": "Monitored and maintained the college network.",
+          "source": "both"
+        },
+        {
+          "text": "Diagnosed, troubleshot and maintained computer systems.",
+          "source": "cv2"
+        },
+        {
+          "text": "Installed and configured operating systems, applications, drivers and peripheral devices.",
+          "source": "cv2"
+        },
+        {
+          "text": "Contributed to customising and deploying the DSpace web application, the college's digital repository.",
+          "source": "both"
+        },
+        {
+          "text": "Completed training in teaching skills and methods.",
+          "source": "cv2"
+        },
+        {
+          "text": "Helped expand the LAN and set up a new computer lab, including arranging and interconnecting the hardware.",
+          "source": "both"
+        }
       ]
     },
     {
@@ -69,42 +95,112 @@
       "start": "2022-01-06",
       "end": "2022-03-31",
       "points": [
-        { "text": "Recorded hospital and patient data into the Health Management Information System (HMIS) accurately and in confidence.", "source": "both" },
-        { "text": "Monitored server performance to keep IT services available to hospital staff.", "source": "both" },
-        { "text": "Played a pivotal role in the successful development of the hospital LAN.", "source": "cv2", "confirm": "Only in CV 2 and says 'pivotal'. Keep, shrink to what you did, or cut. Must be something you can show or explain." },
-        { "text": "Gave IT support to staff.", "source": "cv2" }
+        {
+          "text": "Recorded hospital and patient data into the Health Management Information System (HMIS) accurately and in confidence.",
+          "source": "both"
+        },
+        {
+          "text": "Monitored server performance to keep IT services available to hospital staff.",
+          "source": "both"
+        },
+        {
+          "text": "Played a pivotal role in the successful development of the hospital LAN.",
+          "source": "cv2",
+          "confirm": "Only in CV 2 and says 'pivotal'. Keep, shrink to what you did, or cut. Must be something you can show or explain."
+        },
+        {
+          "text": "Gave IT support to staff.",
+          "source": "cv2"
+        }
       ]
     }
   ],
-
   "skills": {
     "about": "Grouped by how you use each tool. No levels, no bars. Keep only what you can show or discuss. 'Beginner' and 'Advance' labels from CV 2 are dropped on purpose.",
     "groups": [
-      { "label": "Languages and data", "items": ["C", "C++", "MySQL", "JavaScript", "HTML and CSS"] },
-      { "label": "Embedded and hardware", "items": ["Arduino", "Raspberry Pi", "ATMEL microcontrollers", "Proteus"] },
-      { "label": "Networks", "items": ["Cisco routers", "Packet Tracer", "PuTTY"] },
-      { "label": "Operating systems", "items": ["Linux", "Windows", "Windows Server"] },
-      { "label": "Other tools", "items": ["MATLAB", "Adobe Photoshop", "Microsoft Office"] }
+      {
+        "label": "Languages and data",
+        "items": [
+          "C",
+          "C++",
+          "TypeScript",
+          "JavaScript",
+          "Python",
+          "Kotlin",
+          "HTML and CSS",
+          "MySQL",
+          "PostgreSQL",
+          "Firestore"
+        ]
+      },
+      {
+        "label": "Web",
+        "items": [
+          "Next.js",
+          "Git"
+        ]
+      },
+      {
+        "label": "Embedded and hardware",
+        "items": [
+          "ESP32-C3",
+          "RFID",
+          "Arduino",
+          "Raspberry Pi",
+          "ATMEL microcontrollers",
+          "Proteus"
+        ]
+      },
+      {
+        "label": "Networks",
+        "items": [
+          "Cisco routers",
+          "Packet Tracer",
+          "PuTTY"
+        ]
+      },
+      {
+        "label": "Operating systems",
+        "items": [
+          "Linux",
+          "Windows",
+          "Windows Server"
+        ]
+      },
+      {
+        "label": "Other tools",
+        "items": [
+          "MATLAB",
+          "Adobe Photoshop",
+          "Microsoft Office"
+        ]
+      }
     ]
   },
-
   "references": {
     "public": false,
     "text": "References available on request."
   },
-
   "revisions": [
-    { "version": "0.1", "date": "2026-12-12", "note": "Master data file created from two earlier CVs. Conflicts settled in Master Plan section 5." }
+    {
+      "version": "0.1",
+      "date": "2026-12-12",
+      "note": "Master data file created from two earlier CVs. Conflicts settled in Master Plan section 5."
+    },
+    {
+      "version": "0.2",
+      "date": "2026-12-13",
+      "note": "Skills list extended: TypeScript, Next.js, PostgreSQL, Firestore, Git, Python, Kotlin, ESP32-C3 and RFID."
+    }
   ],
-
   "openItems": [
     "summary: you write this. Two or three plain sentences, no banned words. The old CVs say 'Dedicated', 'committed to continuous learning' and 'challenging role'; none of that carries over.",
-    "Stack missing from both CVs but visible on your GitHub: TypeScript, Next.js, PostgreSQL, Firestore, Git, Python, Kotlin. Also ESP32-C3 and RFID (Smart Door and Fan), if you built with them. Tell me which are true and which you can discuss.",
     "Skills carried over without evidence on the site yet: Photoshop, MATLAB, Proteus, Cisco routers. Keep or cut.",
     "St John's Hospital: confirm the 'pivotal role in the LAN' line (see the confirm note).",
     "Phone and WhatsApp: your decision (Master Plan section 11, item 7). Left null.",
     "Postal address (C/O MUBAS) left out on purpose. Say if you want it back.",
     "'Masambiro Private Secondary School': your CVs write 'Masambiro p.v.t.'. I expanded it. Confirm the official name.",
-    "Skills 'source' tags and 'confirm' notes are for you. The build script will strip them from the public page."
+    "Skills 'source' tags and 'confirm' notes are for you. The build script will strip them from the public page.",
+    "Stack items added on your word ('yes' to the list). Each needs something on the site that shows it: Next.js, TypeScript, PostgreSQL and Firestore are covered by SMS Malawi; ESP32-C3 and RFID by Smart Door and Fan; C by Baremetal OS. Python, Kotlin and Git have no case study yet. Keep them only if you can discuss them."
   ]
 }

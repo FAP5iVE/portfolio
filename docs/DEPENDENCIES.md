@@ -5,7 +5,7 @@ Checked 12 December 2026 against the npm registry and vendor pages. Versions are
 ## The short version
 
 - **Nothing is shipped to visitors.** The site has no JavaScript library, no framework and no third-party script. Every package below runs on your computer or in the build.
-- **Six npm packages**, all `devDependencies`. With their own dependencies that is 60 packages and about 73 MB on disk (measured on Linux; Windows is similar).
+- **Six npm packages**, all `devDependencies`. npm reports "added 27 packages" when it installs them, about 73 MB on disk (measured on Linux; Windows is similar). The lock file lists more entries because it records the native builds for every operating system; only yours is downloaded.
 - **No browser download.** The PDF and accessibility tools drive the Google Chrome you already have.
 - **Two accounts needed now** (GitHub, Cloudflare). Three more at launch, one more if you buy a domain.
 
@@ -15,7 +15,7 @@ Checked 12 December 2026 against the npm registry and vendor pages. Versions are
 | --- | --- | --- | --- | --- |
 | `marked` | 18.4.1 | Turns your Markdown posts and case studies into HTML | Build script | No |
 | `lightningcss` | 1.33.0 | Bundles and minifies the one CSS file, and rewrites newer CSS for older phones | Build script | No (its output does) |
-| `sharp` | 0.35.6 | Resizes images and writes AVIF, WebP and JPEG versions | Build script | No (its output does) |
+| `sharp` | 0.35.6 | Resizes images and writes AVIF, WebP and JPEG versions (`tools/images.js`, tested; first real use when your portrait arrives) | Build script | No (its output does) |
 | `playwright-core` | 1.66.0 | Prints the two CV PDFs from the CV page and takes screenshots, using your installed Chrome | Your computer, on demand | No |
 | `@axe-core/playwright` | 4.14.1 | Runs the axe accessibility rules against every page type | Tests | No |
 | `html-validate` | 11.28.0 | Checks the generated HTML against the standard, offline | Tests | No |
@@ -44,7 +44,7 @@ Checked 12 December 2026 against the npm registry and vendor pages. Versions are
 | `gray-matter` and a YAML library | Front matter here is five flat fields. About 30 lines of your own code reads them, with errors that name the file and line. |
 | ESLint, Prettier | A 150-line build script and a 10 KB script. `node --check` and the tests catch what matters. Revisit if the script grows. |
 | `highlight.js` or Shiki | No code highlighting at launch. If the writing needs it, highlight at build time so no script reaches visitors (Phase 4 decision). |
-| Lighthouse as a local package | 19 MB unpacked. It runs in GitHub Actions instead (section 3), and you can run it by hand in Chrome DevTools. |
+| Lighthouse as a local package | 19 MB unpacked. It runs in GitHub Actions through `npx @lhci/cli@0.17.0` (nothing installed), and you can run it by hand in Chrome DevTools. |
 
 ## 2. Tools on your computer
 

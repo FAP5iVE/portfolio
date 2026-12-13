@@ -1,0 +1,23 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # Unit tests, HTML validation, axe accessibility in real Chrome, size budgets.
+      - run: npm test
+      # Mobile Lighthouse against the built site. SEO is a warning until the site is launched,
+      # because an unlaunched site is deliberately set to noindex.
+      - run: npx --yes @lhci/cli@0.17.0 autorun

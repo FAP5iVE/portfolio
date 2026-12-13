@@ -2,14 +2,13 @@
 
 One entry per decision: what was chosen, what lost, why, and what would change my mind. Entries marked OPEN need an answer from you or a test before they are final. The Master Plan is the starting point; entries say where I depart from it.
 
-## D1. Hosting: Cloudflare, Workers static assets or Pages: OPEN (low stakes)
+## D1. Hosting: Cloudflare Workers static assets (Pages also works)
 
-Plan says Pages. Cloudflare still documents Pages and has set no shutdown date, but its own migration guide and its newer material point new projects at Workers static assets. Both serve the same `dist/` folder, both read `_headers` and `_redirects`, both are free for static files. Workers on the free plan allows 20,000 files per version and 25 MiB per file; this site will be a few hundred files at most.
+Plan says Pages. Cloudflare still documents Pages and has set no shutdown date, but its own migration guide and its newer material point new projects at Workers static assets. Both serve the same `dist/` folder, both read `_headers`, both are free for static files. Workers on the free plan allows 20,000 files per version and 25 MiB per file; this site will be a few hundred files at most.
 
-My call: ship a five-line `wrangler.jsonc` and deploy as Workers static assets, because it is the direction the vendor is moving. The cost is a `*.workers.dev` address instead of `*.pages.dev`; both are temporary once you have a domain. Switching later is a settings change, not a rebuild.
+Applied: `wrangler.jsonc` is in the repository (serve `dist/`, show `404.html` for unknown addresses). The cost is a `*.workers.dev` address instead of `*.pages.dev`; both are temporary once you have a domain. `SETUP.md` Part F says how to pick Pages instead; nothing else changes.
 
 Also rejected: Vercel. You already use it, but I believe the free Hobby plan is for non-commercial use and the Hire page makes this site commercial-adjacent. Check their current terms if you want to reopen this.
-
 ## D2. Markdown: `marked`
 
 Zero dependencies, hookable renderer. See `DEPENDENCIES.md`. Would change if posts need footnotes in a way `marked` cannot do cleanly; then `markdown-it` with its footnote plugin.
@@ -34,10 +33,9 @@ One CV page, one print stylesheet, two PDFs (industry order, academic order) fro
 
 Built-in `node:test` for the build script, `html-validate` and axe on every page type, internal link and alt-text checks inside the build. Lighthouse runs in GitHub Actions against budgets from Master Plan section 10, so it costs you no download. 
 
-## D8. Fonts: instanced and subset, 123 KB for five files: see `FONT-REPORT.md`
+## D8. Fonts: instanced and subset, 125.4 KB for five files
 
-Plan budget is 130 KB for up to four files. Measured result is five files at 123.3 KB because the serif italic earns its place in long posts. Plan allowed Martian Mono to drop weights if over; it did not need to. Departure: the display name uses a 3.4 KB file containing only the glyphs of the name at width 75 and weight 900, instead of loading the width axis for the whole alphabet (which would cost 60 to 90 KB).
-
+Applied. See `FONT-REPORT.md` for every number. Plan budget was 130 KB for up to four files; five files fit at 125,384 bytes because the serif italic earns its place in long posts. Departures from the plan: the display name is its own 5.3 KB file (width 75, weight 900) instead of loading the width axis for the whole alphabet, which would cost 60 to 90 KB; the interface font is preloaded on the home page too, because Lighthouse measured a layout shift of 0.064 without it; the display file uses `font-display: block` because the hero layout depends on its exact widths. The font files are renamed "Portfolio ..." to comply with the Source Serif licence.
 ## D9. No `wrangler` locally; own 20-line preview server
 
 Cloudflare builds in its cloud. Locally the build script serves `dist/` with Node's built-in `http` module and rebuilds on change with `node --watch`.
@@ -46,14 +44,22 @@ Cloudflare builds in its cloud. Locally the build script serves `dist/` with Nod
 
 You asked for no AI-sounding writing. The plan's banned-word list becomes a check: the build fails when a page contains one of the banned words, or patterns from Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) guide (stock openers and closers, "not just X but Y" constructions, stacked em dashes, vague claims with no number, name or date). It is a tripwire, not a judge: it catches the mechanical tells so your reading time goes on voice. Words I write for you go through the same check.
 
-## D11. Night theme and index styling: OPEN, decided with mockups in Phase 2
+## D11. Night theme and index styling: decided
 
-This is the main place I disagree with the plan. Two sources I read this session list the same patterns as the current "second wave" of AI-generated sites: [near-black background with one acid-green accent](https://capitalandcompute.net/blog/fix-ai-slop-design/), small monospace labels on everything, 01/02/03 numbering on content that is not a sequence, all-caps labels, and `A · B · C` meta strings. The plan's Night theme and its numbered index rows with mono status tags are that set.
+The research flagged near-black plus one acid-green accent, small monospace labels on everything, 01/02/03 numbering on content that is not a sequence, all-caps labels and `A · B · C` meta strings as the current "second wave" of AI-generated sites ([source](https://capitalandcompute.net/blog/fix-ai-slop-design/)). The plan's Night theme and numbered rows matched that set.
 
-What stays: the Day theme (white, condensed 900-weight name, one red block) is not on any list I found and is the stronger idea. The pulse line is yours and comes from your field. Keep both.
+I rendered four Night palettes on the real home page, desktop and phone (`lab/night-options.png`, made by `lab/night-lab.mjs`):
 
-What I propose to test: three Night directions rendered side by side, judged on a phone, with the lime one as the control. Number rows only where the order matters (case study sections, CV revisions). Project rows lead with year and plain-word status, not a number. Mono kept only for real data (part numbers, dates, file sizes), not as decoration. Decision after you see them.
+| Option | Ground | Accent | Text contrast | Accent contrast | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| A. Signal (plan) | near-black | lime | 16.8 | 16.9 | The common look. Kept only as the control. |
+| B. Soldermask | PCB green | gold pad | 13.3 | 7.7 | Chosen. Taken from your field: green board, white silkscreen, gold pads. |
+| C. Blueprint | drawing blue | pale line | 12.7 | 9.1 | Distinct, but reads as generic tech blue. |
+| D. Same red | warm black | Day red | 15.7 | 5.9 | Black plus vermilion is also on the flagged list. |
 
+Applied: B is the Night theme. To switch, edit the second value in the seven `light-dark()` lines in `assets/css/tokens.css`; a test checks contrast on whatever you put there. Day is unchanged: white, condensed 900-weight name, one red block.
+
+Also applied: no 01/02/03 numbering (rows lead with the year), no all-caps labels except the name, status shown as the word plus a square (solid when live, hollow when not), monospace used only for code and nowhere as decoration.
 ## D12. Domain: OPEN, not before launch is stable
 
 Dynadot lists `.mw`, `.co.mw`, `.org.mw` and others at US$59.96 a year, renewal the same, and states that privacy protection is not allowed on `.mw`. If that holds across registrars, your registration details could be public. A `.com` or `.dev` costs a fraction and supports privacy. My suggestion: launch on the free address, then decide between `fap5ive` on a common extension and a `.mw` name once you have checked what registration details are published.
@@ -66,9 +72,34 @@ Cloudflare's cookie-free web analytics is available later in the same account. D
 
 `cv.json` has `phone` and `whatsapp` as `null`.
 
+## D15. The line on the home page is the handle sent as a serial signal
+
+The plan's "pulse line" needed a shape. Instead of a decorative wave, it is the text FAP5iVE as a UART frame (one start bit, eight data bits low bit first, one stop bit), drawn the way a logic analyser shows it. It comes from your field, an engineer can decode it, and the colophon says what it is. `test/units.test.js` checks the bit pattern. Departure: the plan reuses the line as a section divider. I did not, because repeating the one memorable element weakens it; dividers are plain thick rules. The 404 page uses the same line with nothing on it.
+
+## D16. Name size on phones is about 45 px, not 64 px
+
+The plan said about 64 px on a phone. Measured in the display cut, the longest line (MWENELUPEMBE) is 7.5 em wide, so at 360 px width with 16 px gutters it cannot be larger than about 43 px. The name is sized so that line fills the column exactly at every width, so on a 1440 px screen it reaches 165 px and on a phone about 45 px. A browser test checks the fit at six widths.
+
+## D17. Security headers and cached assets
+
+The build writes `_headers`: a Content-Security-Policy that allows only this site's own files plus the one inline theme script by its hash, no framing, no sniffing, and `immutable` caching for fonts, CSS and script, whose file names carry a content hash. A test fails the build if any page gains an inline style, an inline event handler or another inline script. Cloudflare Web Analytics, if you add it later, needs one line added to `script-src` and `connect-src`.
+
+## D18. Nothing is indexable until launch
+
+`data/site.json` has `"launched": false`. While false: `noindex` on every page, `robots.txt` disallows everything, `X-Robots-Tag: noindex`, no sitemap, no canonical links. Setting it to `true` requires the real https address in `url`, turns the indexing signals on, and makes every leftover `[NEEDS: ...]` placeholder and missing CV PDF a build error, so an unfinished page cannot go live by accident. Lighthouse SEO scores 63 now because of this, and should reach 95 or more after launch; the CI treats SEO as a warning until then.
+
+## D19. Page weight is shown in each footer
+
+Each footer prints what that page costs to load: its HTML and the CSS, script and fonts it uses, in Brotli-compressed bytes. Measured today: home 43.2 KB, work and writing 37.5 KB, prose pages about 73 KB (the serif font is 35 KB of that). A prose page is the heaviest; if you want it lighter, the option is to drop the serif italic or set long text in the interface font, at some cost to reading comfort.
+
+## D20. Page-to-page view transitions are off for now
+
+The plan lists them as optional motion. I left them out of Milestone 1 so the only animated moment is the line drawing once. They can be added in the motion pass (Milestone 2) once the case-study layout exists to animate between.
+
 ## Open questions for you
 
-1. Repository name and visibility. My default: `site`, public.
-2. Which stack items from the list in `cv.json` (`openItems`) are true.
-3. Code licence (MIT is the usual choice) and a separate all-rights-reserved line for your photos and writing.
-4. The hero study link did not open from my side (the artifact host is blocked in this environment). The plan's tokens are enough to start. If the study shows anything not in the plan, send screenshots.
+1. Portrait photographs (plan section 11, items 1 and 2). The hero shows the colour block until a photo is in `assets/img/src/portrait.jpg`, and `portraitAlt` is filled in `data/site.json`.
+2. Your LinkedIn address, for the structured data and the footer. Not published until you send it.
+3. Phone or WhatsApp number, yes or no.
+4. Reply time to state on the Hire page.
+5. The prose on About, Hire and each case study. Every blank is a `[NEEDS: ...]` marker with a question in it; the build counts them (29 today).

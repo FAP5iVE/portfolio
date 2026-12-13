@@ -1,0 +1,11 @@
+@media print {
+  :root { color-scheme: light; --ground: #fff; --ink: #000; --muted: #333; --rule: #000; --rule-soft: #bbb; }
+  @page { margin: 16mm 14mm; }
+  body { font-size: 10.5pt; display: block; min-height: 0; }
+  .bar, .foot, .skip, .cv-actions, [data-theme-toggle] { display: none !important; }
+  .wrap { padding-inline: 0; max-width: none; }
+  .page-head h1 { font-size: 28pt; }
+  .cv-section { break-inside: avoid; padding-block: 8pt; border-top-width: 2pt; grid-template-columns: 30mm 1fr; gap: 0 8mm; }
+  .cv-item { break-inside: avoid; margin-bottom: 10pt; }
+  a { text-decoration: none; }
+}

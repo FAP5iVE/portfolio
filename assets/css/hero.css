@@ -1,0 +1,40 @@
+.hero { padding-top: clamp(1rem, 3vw, 2.5rem); container-type: inline-size; }
+
+/* The name is sized so its longest line, MWENELUPEMBE, fills the column exactly.
+   In the display cut that line measures 7.5 em wide (measured in Chrome, 12 Dec 2026). */
+.name {
+  margin: 0; text-transform: uppercase; letter-spacing: 0; line-height: .84; font-weight: 900;
+  font-family: var(--display);
+  font-size: calc((min(100vw, var(--maxw)) - 2 * var(--gutter)) / 7.56);
+}
+@supports (width: 1cqi) { .name { font-size: calc(100cqi / 7.56); } }
+.name span { display: block; white-space: nowrap; }
+
+.pulse { width: 100%; height: clamp(20px, 3vw, 34px); margin-block: clamp(.75rem, 2vw, 1.5rem); overflow: visible; }
+.pulse path { fill: none; stroke: var(--accent); stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linejoin: miter; stroke-linecap: butt; }
+@media (prefers-reduced-motion: no-preference) {
+  .pulse { animation: reveal 1.4s cubic-bezier(.3, .1, .2, 1) .15s both; }
+  @keyframes reveal { from { clip-path: inset(-10px 100% -10px 0); } to { clip-path: inset(-10px 0 -10px 0); } }
+}
+
+.hero-body { display: grid; gap: 1.5rem 3rem; grid-template-columns: 1fr; }
+.identity { font-size: clamp(1.5rem, 1rem + 2.2vw, 2.75rem); font-weight: 600; line-height: 1.12; letter-spacing: -0.02em; max-width: 19ch; margin: 0; text-wrap: balance; }
+.portrait {
+  background: var(--block-bg); outline: 3px solid var(--block-line); outline-offset: -3px;
+  aspect-ratio: 1; min-height: 16rem; width: 100%; max-width: 24rem; display: grid; overflow: hidden;
+}
+.portrait picture, .portrait img { width: 100%; height: 100%; object-fit: cover; }
+
+/* A datasheet table: label left, value right, thick rule on top. */
+.strip { margin: 0; border-top: 6px solid var(--rule); }
+.strip > div { display: grid; gap: .15rem 1.25rem; padding-block: .85rem; border-bottom: 1px solid var(--rule-soft); grid-template-columns: 1fr; }
+.strip dt { font-weight: 800; }
+.strip dd { margin: 0; color: var(--muted); max-width: 46ch; }
+.strip dd a { color: var(--ink); }
+@media (min-width: 40rem) { .strip > div { grid-template-columns: 9.5rem 1fr; } }
+@media (min-width: 52rem) {
+  .hero-body { grid-template-columns: 7fr 5fr; grid-template-areas: "id pic" "strip pic"; align-items: start; }
+  .identity { grid-area: id; }
+  .strip { grid-area: strip; }
+  .portrait { grid-area: pic; align-self: stretch; aspect-ratio: auto; min-height: 26rem; max-width: none; }
+}
