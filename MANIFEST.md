@@ -1,19 +1,13 @@
-# Manifest: Milestone 2 update
+# Manifest: case study rewrite
 
-Based on the Milestone 2 zip. Only new and changed files are listed.
-
-**Delete this file from your folder first:** `content/work/sms-malawi.md`. It was renamed to `content/work/5ivestack-school-erp.md`, and a zip cannot delete files.
+Based on the Milestone 2 update zip. Only changed files are listed. Nothing needs deleting.
 
 | File | Status | Purpose |
 | --- | --- | --- |
-| `content/pages/about.md` | changed | About: Blantyre, founding story, Geek Quest line, research direction, your three beliefs in your words |
-| `content/pages/hire.md` | changed | Hire: company wording, Smart Door and Fan and PaStage described from your notes, link to the renamed case study |
-| `content/work/5ivestack-school-erp.md` | new | The case study, renamed from SMS Malawi: placement statuses, tests, decisions, demo address, year 2025 |
-| `content/work/pastage.md` | changed | Draft: summary and problem from your description (still a draft) |
-| `content/work/smart-door-and-fan.md` | changed | Draft: summary and description from your notes (still a draft) |
-| `data/cv.json` | changed | Stack note uses the new project name |
-| `data/site.json` | changed | "Now" line names the ERP and PaStage |
-| `test/browser.test.js` | changed | Test page list uses the new case study address |
-| `test/build.test.js` | changed | Test uses the new case study address |
+| `assets/css/pages.css` | changed | Diagram sizing |
+| `content/pages/hire.md` | changed | School work and backend work lead with the ERP; Smart Door and Fan marked built and working; PaStage marked early |
+| `content/work/5ivestack-school-erp.md` | changed | Case study rebuilt around registration, exams and finance; placement is now one short section; architecture diagram added |
+| `content/work/pastage.md` | changed | Draft: status idea, early setup only |
+| `content/work/smart-door-and-fan.md` | changed | Draft: status prototype, built and worked |
 | `README.md` | changed | This update |
 | `MANIFEST.md` | changed | This list |

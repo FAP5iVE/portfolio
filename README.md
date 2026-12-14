@@ -1,12 +1,11 @@
-# FAP5iVE portfolio: Milestone 2 update
+# FAP5iVE portfolio: case study rewrite
 
-14 December 2026. Your answers are in: the three pages now carry your facts and your words, and the project is renamed 5iveStack School ERP.
+14 December 2026. The 5iveStack School ERP case study now leads with registration, exams and finance, and placement is one short, honestly labelled section.
 
 ## Apply it
 
-1. Delete `content/work/sms-malawi.md` from your `portfolio` folder. The case study now lives at `content/work/5ivestack-school-erp.md`, so its address is `/work/5ivestack-school-erp/`.
-2. Unzip into the folder, replacing files when asked. No wrapper folder.
-3. In a terminal in that folder:
+1. Unzip into your `portfolio` folder, replacing files when asked. No wrapper folder, nothing to delete.
+2. In a terminal in that folder:
 
 ```
 $ npm run build
@@ -15,47 +14,36 @@ $ npm test
 
    `npm run build` ends with `Built 9 pages`. `npm test` reports 26 passing.
 
-4. Publish:
+3. Publish:
 
 ```
 $ git add -A
-$ git commit -m "Milestone 2 update: About, Hire and school ERP case study from my answers"
+$ git commit -m "Rewrite school ERP case study around registration, exams and finance"
 $ git push
 ```
 
 ## What changed
 
-- **About.** Blantyre; the founding story of the ERP; "I attended Geek Quest MW 2026"; a research direction on costly internet and operating systems; your three beliefs in your wording, each tied to something in the code.
-- **Hire.** Smart Door and Fan and PaStage described from your notes. 5iveStack Labs called a registered business you founded.
-- **Case study.** Renamed. The three placement statuses (pending approval, confirmed, rejected) come from your schema. The decisions section now rests on what the code says: the server recomputes eligibility and ignores the browser's verdict, the model has a seven second limit, and the page falls back to plain text. The tests section reports what I counted in the repository.
-- **Firestore.** The plan assumed a PostgreSQL and Firestore split of content. Your answer shows there is none, so the page says Firebase is used for sign-in only and every record is in PostgreSQL.
+- **The story.** Ten roles, 50 screens, 158 tables and 78 migrations, counted from the repository. Registration, exams and results, finance, people and operations, approvals, guardians, the public website and monitoring each have a paragraph. Finance has its own section.
+- **Decisions, from the code.** Settings that changed nothing and were wired to the calculations; the MANEB grade scale corrected; one approvals queue built from adapters; where Firestore stays and what moved to PostgreSQL; the GitHub Actions scheduler.
+- **Placement** is the last section and says it is the least finished module.
+- **Correction.** My earlier draft said Firebase holds nothing but sign-in. The code shows Firestore also holds announcements, calendar events, in-app notifications, push tokens and security events, and that attendance used to live there and was moved to PostgreSQL. The page now says so.
+- **Architecture diagram**, drawn from the code, readable on a phone, in both themes.
+- **Hire.** The ERP is the evidence for school work and for backend work. Smart Door and Fan: designed, built, tested, worked. PaStage: the very start, with only environment setup in the repository.
 
-## Check before launch
+## Check
 
-- The tests section gives counts I made by reading the repository (about 2,600 unit tests in 179 files, 180 integration tests in 21 files, 16 browser tests). I did not run them. A marker on the page asks you to run each suite and put in the exact totals.
-- The page says I found no test that imports the eligibility function, and none for the Gemini service. If either exists, tell me and I will remove that sentence.
-- "Those three jobs have one thing in common" on About is still my reading of your jobs.
-- Your repository has no README, and the case study links to it. The plan called for one with a description and screenshots. Visitors who follow the link will see only the code.
-- The page header year is 2025, from your planning date.
+- The counts are from reading the repository. The tests section still carries a marker asking you for exact totals.
+- "In November 2026 I checked two audits of the module against the code and found both wrong in places" comes from the finance plan document. Tell me if that is not how it happened.
+- The case study date is 2025, the year you began planning.
 
-## Screenshots to take for the case study
+## Screenshots: a collection
 
-Use the demo with seeded data. Take them at 1440 px wide, except the last, which is a phone. Send them as PNG files.
+Send as many as you like. Name or group them by module, because the page is arranged that way: registration, exams and results, finance, people and operations, approvals, guardians, public website, placement. I will pick the strongest from each, set alt text, and lay them out as a gallery. Use seed data only and check for real emails and keys.
 
-1. The placement advisory result for a seeded student: eligibility, the working and the plain-language explanation. This is the page the whole case study argues for.
-2. The placements list showing all three statuses side by side.
-3. The admissions application form, on a step with the village and National ID fields.
-4. A finance screen showing the audit log or a ledger, to back the belief about audit trails.
-5. The library fines tab, showing typed fines on one loan.
-6. The guardian portal on a phone, showing one child's information.
+## Still needed
 
-Check each for real names, email addresses or keys before sending. Seeded names are fine.
-
-## Still needed from you
-
-1. The exact totals from running the three test suites (`pnpm --filter web test:unit`, `test:integration` with `TEST_DATABASE_URL` set, and the Playwright suite).
-2. The six screenshots.
-3. What you want to study next and where, in one sentence, for About.
-4. Whether Smart Door and Fan is built and working, a prototype or a design.
-5. What works in PaStage today, and whether it is a web app, an API or both.
-6. A rough sketch of how the ERP fits together, with a photo of it as good as anything. I will draw it properly.
+1. The screenshots.
+2. Exact totals from the three test suites.
+3. Photos of the Smart Door and Fan build, and the year.
+4. What you want to study next and where, in one sentence, for About.
