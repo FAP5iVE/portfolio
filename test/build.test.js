@@ -16,7 +16,7 @@ test('build: a normal build has no errors and makes every page type', async () =
   for (const p of ['index.html', 'work/index.html', 'writing/index.html', 'about/index.html', 'cv/index.html', 'hire/index.html', 'colophon/index.html', '404.html', 'feed.xml', 'robots.txt', '_headers']) {
     assert.ok(existsSync(join(root, 'dist', p)), `${p} exists`);
   }
-  assert.equal(existsSync(join(root, 'dist/work/smart-door-and-fan/index.html')), false, 'drafts stay out of a normal build');
+  assert.equal(existsSync(join(root, 'dist/writing/how-this-site-is-built/index.html')), false, 'drafts stay out of a normal build');
   assert.ok(existsSync(join(root, 'dist/work/5ivestack-school-erp/index.html')), 'a case study with draft: false is published');
   assert.match(read(root, 'index.html'), /href="\/work\/5ivestack-school-erp\/"/);
 });
@@ -139,4 +139,12 @@ test('cv page: shows public content only', async () => {
   assert.match(html, /3 Jun 2024 to 30 Aug 2024/);
   assert.match(html, /References available on request/);
   for (const secret of ['+265', 'hgombachika', 'jimmiebanda', 'Private Bag', 'openItems']) assert.ok(!html.includes(secret), `${secret} must not appear`);
+});
+
+test('work list: projects with an order come first, then the rest by year', async () => {
+  const root = sandbox();
+  await build({ root, quiet: true });
+  const slugs = [...read(root, 'work/index.html').matchAll(/class="row-title"><a href="\/work\/([a-z0-9-]+)\//g)].map((m) => m[1]);
+  assert.deepEqual(slugs.slice(0, 3), ['5ivestack-school-erp', 'baremetal-os', 'smart-door-and-fan']);
+  assert.equal(slugs.length, 6, 'all six projects are listed');
 });

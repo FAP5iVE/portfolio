@@ -7,6 +7,7 @@ year: 2025
 stack: [TypeScript, Next.js, PostgreSQL, Firestore]
 repo: https://github.com/FAP5iVE/sms-malawi
 demo: https://sms-malawi.vercel.app
+order: 1
 draft: false
 ---
 ## What it is and why it exists

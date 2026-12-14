@@ -81,7 +81,7 @@ export async function build({ root = '.', out = 'dist', drafts = false, strict =
       if (!STATUS[data.status]) throw new Error(`${file}: status must be one of ${Object.keys(STATUS).join(', ')}.`);
     }
     return { ...data, kind: data.kind || 'software', status: data.status || 'idea', year: data.year ?? 'TBC', summary: data.summary || '', url: `/work/${slug}/`, html: needsMark(renderMarkdown(body, file, imageHtml)) };
-  }).sort((a, b) => String(b.year).localeCompare(String(a.year)) || a.title.localeCompare(b.title));
+  }).sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99) || String(b.year).localeCompare(String(a.year)) || a.title.localeCompare(b.title));
   const posts = items('content/writing').map(({ file, slug, data, body }) => {
     need(data, file, ['summary', 'date', 'certainty']);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(data.date)) throw new Error(`${file}: date must look like 2026-12-13.`);

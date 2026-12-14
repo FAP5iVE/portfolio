@@ -218,9 +218,7 @@
     }
   ],
   "openItems": [
-    "Projects: Smart Door and Fan and Baremetal OS are shown as team and pair work. Tell me your part in each and I will add one line to each entry.",
     "Bachelor's degree: institution (MUBAS) and years (2025 to 2028) come from your answers. Confirm the qualification wording, for example Bachelor of Engineering or Bachelor of Science.",
-    "ESP32: you said the board is an ESP32. Send the exact board name (module or dev kit) and I will print it.",
     "Profile: drafted from your facts. Edit it freely; no banned words, please.",
     "Skills carried over without evidence on the site yet: Photoshop, MATLAB, Proteus, Cisco routers. Keep or cut.",
     "St John's Hospital: 'Took part in developing the hospital LAN' replaces 'pivotal role'. Confirm what you did, or cut the line.",
@@ -239,12 +237,14 @@
     {
       "name": "Smart Door and Fan",
       "when": "2026, team of three",
-      "text": "Prototype on an ESP32. An RFID card opens a door through a relay and servo, and a motion sensor runs a fan."
+      "text": "Prototype on an ESP32. An RFID card opens a door through a relay and servo, and a motion sensor runs a fan.",
+      "path": "/work/smart-door-and-fan/"
     },
     {
       "name": "Baremetal OS",
       "when": "2026, pair project",
-      "text": "ARM64 kernel in C and assembly for QEMU: timer-driven round-robin scheduler, serial driver and four system calls."
+      "text": "ARM64 kernel in C and assembly for QEMU: timer-driven round-robin scheduler, serial driver and four system calls.",
+      "path": "/work/baremetal-os/"
     },
     {
       "name": "Android coursework",

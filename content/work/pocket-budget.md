@@ -6,13 +6,13 @@ status: archived
 year: 2026
 stack: [Kotlin, Android, Room, LiveData]
 repo: https://github.com/Blessings704/Group-project-
-draft: true
+draft: false
 ---
 ## What it is
 
 Pocket Budget records personal expenses on an Android phone. You enter a description, an amount and an optional note, pick a category (Food, Transport, Books or Other), and flag the expense as essential or recurring. Saved expenses appear as cards in a list, newest first. The app shows two totals: what was spent in this session and the all-time total from the database. Tapping a card opens a detail screen where the expense can be shared or marked reviewed, and a long press deletes it. Records survive a phone restart. Amounts are shown in kwacha.
 
-It was a group project of ten contributors, built from 20 to 25 October 2026 in 31 commits. [NEEDS: The course it was for and the full name of the course, so the page can say so.] The work is split into labs, numbered 0 to 8, and each lab was given to a different person or pair.
+It was a group project of ten contributors, built from 20 to 25 October 2026 in 31 commits. It was the group project of the course Desktop and Mobile Applications. The work is split into labs, numbered 0 to 8, and each lab was given to a different person or pair.
 
 ## How it is built
 
@@ -29,8 +29,6 @@ From the Git history, my commits are:
 - I also merged the first two pull requests.
 
 The rest of the app, including the database, the list and the detail screen, was written by the other nine contributors.
-
-[NEEDS: One or two things you learned, and what the group did to keep ten people's work from colliding.]
 
 ## Status
 

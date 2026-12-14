@@ -6,7 +6,8 @@ status: archived
 year: 2026
 stack: [C, ARM64 assembly, QEMU]
 repo: https://github.com/FAP5iVE/Baremetal-os-ops411
-draft: true
+order: 2
+draft: false
 ---
 ## What it is and why it exists
 
@@ -54,10 +55,10 @@ These are limits of the code as submitted.
 - **The write call ignores its length argument.** It prints until it reaches the end of the text.
 - **One core, one-second slices.** A process that never ends keeps the processor for up to a second before the next one runs.
 
-## My part and what I learned
+## My part
 
-[NEEDS: Which parts you wrote or worked on. The Git history shows most commits under Pukwani Banda's name, and yours as the repository owner and the person who merged the pull requests. If you wrote or debugged parts together on one machine, say which parts. Then two or three specific things you learned.]
+We did the work together, from working out how the kernel should behave to writing the code. My laptop was misbehaving, so the coding and the pushes to Git all happened on Pukwani's laptop. That is why the history shows his name on nearly every commit, and mine on the first commit and on the merged pull requests. A Git history records who typed, not who thought of what, and this page makes no claim beyond that.
 
 ## Status
 
-Archived. It was submitted as coursework in April 2026 and is not being developed further. [NEEDS: Confirm "archived", or say if you plan a next step, for example memory protection. Also confirm the full name of OPS411 and the university.]
+Archived. It was submitted as coursework in April 2026 and is not being developed further.

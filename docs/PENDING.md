@@ -24,7 +24,7 @@ Format: PNG, browser window about 1440 px wide. Guardian portal on a phone, abou
 
 | Status | Item |
 |---|---|
-| [ ] | Smart Door and Fan: the whole build (2 to 3 photos), and any wiring diagram |
+| [ ] | Smart Door and Fan: the whole build (2 to 3 photos), and any wiring diagram. The page has no photo section until these arrive |
 | [ ] | Smart Door and Fan: the door mechanism, relay and motor |
 | [ ] | Smart Door and Fan: the fan with its temperature and PIR sensors |
 | [ ] | Smart Door and Fan: a short video of it working (optional) |
@@ -36,13 +36,12 @@ Format: PNG, browser window about 1440 px wide. Guardian portal on a phone, abou
 |---|---|
 | [x] | Study direction: shelved at your request. About now says you are studying for a Bachelor's degree in Electronics and Computer Engineering (MUBAS, 2025 to 2028 expected, added to the CV). |
 | [ ] | **ERP test totals.** To come with the screenshots. Run the three suites on the ERP repository (commands are in the Milestone 3 message) and paste the summary lines. Five integration files say they were written without a database: `assetAdvances`, `budgetHardening`, `commitmentLifecycle`, `expensePayments`, `supplierInvoices`. The case study states test results only after a real run. |
-| [ ] | **Smart Door and Fan (team of three):** your part; why it was built; who the other two were and whether they may be named; the exact ESP32 board; whether a temperature sensor was ever part of it (the sketch in the repository reads motion only); the status label |
-| [ ] | **Baremetal OS (pair project):** your part. The history shows most commits under Pukwani Banda; yours are the first commit and the merged pull requests. Also the full name of OPS411 |
-| [ ] | **Pocket Budget:** the course name; one or two things you learned |
-| [ ] | **StudyNotes:** the course name; confirm the "does not do" list |
-| [ ] | **PaStage:** what you plan to use pgcrypto and pg_trgm for; your web and Python frameworks; how riders learn about a fare change today and who you will ask |
+| [x] | Smart Door and Fan: your part, teammates, temperature sensor and board are settled. The page says: done together, no temperature sensor, ESP32 |
+| [x] | Baremetal OS: your part is written from what you told me. Still open: the full name of OPS411 (the page says "the university course OPS411") |
+| [x] | Pocket Budget and StudyNotes: course named as Desktop and Mobile Applications |
+| [ ] | PaStage: nothing needed now. The page states only what the repository shows. When you decide how riders will learn fares, tell me and I will add it |
 | [ ] | PaStage repository: the committed `.env` file holds only local development values, but remove it from tracking and add a `.env.example` (see the Milestone 4 message) |
-| [ ] | CV: confirm the drafted profile paragraph |
+| [ ] | CV: confirm the drafted profile paragraph, and the wording "Bachelor's degree" (or Bachelor of Engineering, or of Science) |
 | [ ] | CV: confirm "Took part in developing the hospital LAN" (replaced a line I judged too grand) |
 | [ ] | About: confirm the paragraph that begins "Those three jobs have one thing in common" |
 | [ ] | CV skills: do Photoshop, MATLAB and Cisco routers stay? |
