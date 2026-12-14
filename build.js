@@ -99,6 +99,7 @@ export async function build({ root = '.', out = 'dist', drafts = false, strict =
   // CV PDFs must have been made from the current data file.
   const pdf = checkPdfs(cv, R('assets/cv'), site.launched);
   errors.push(...pdf.errors); warnings.push(...pdf.warnings);
+  if (site.launched && cv.contact.website !== site.url) errors.push(`data/cv.json contact.website (${cv.contact.website}) must equal data/site.json url (${site.url}), because the PDFs print it. Change it, then run npm run cv:pdf.`);
   for (const v of pdf.present) { mkdirSync(O('cv'), { recursive: true }); copyFileSync(R('assets/cv', pdfName(v)), O('cv', pdfName(v))); }
 
   const tpl = Object.fromEntries(readdirSync(R('templates')).map((f) => [f.replace('.html', ''), readFileSync(R('templates', f), 'utf8')]));

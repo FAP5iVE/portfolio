@@ -3,6 +3,7 @@ import { render } from './template.js';
 import { picture } from './images.js';
 import { pulsePath, flatPath } from './pulse.js';
 import { publicCv, pdfName } from './cv.js';
+import { cvSections, revisionsTable } from './cv-render.js';
 
 export const STATUS = { idea: 'Idea', prototype: 'Prototype', 'in use': 'In use', deployed: 'Deployed', archived: 'Archived' };
 export const KIND = { software: 'Software', embedded: 'Embedded', infrastructure: 'Infrastructure' };
@@ -80,16 +81,7 @@ export function buildPages(ctx) {
 
   // CV
   const c = publicCv(cv);
-  const dates = (a, b) => `${niceDate(a)} to ${niceDate(b)}`;
-  const section = (h, inner) => `<section class="cv-section"><h2>${h}</h2><div>${inner}</div></section>`;
-  const sections = [
-    c.person.summary ? section('Profile', `<p class="cv-item">${esc(c.person.summary)}</p>`) : '',
-    section('Experience', c.experience.map((e) => `<div class="cv-item"><h3>${esc(e.role)}, ${esc(e.organisation)}</h3><p class="when">${dates(e.start, e.end)}</p><ul>${e.points.map((p) => `<li>${esc(p.text)}</li>`).join('')}</ul></div>`).join('')),
-    section('Education', c.education.map((e) => `<div class="cv-item"><h3>${esc(e.qualification)}</h3><p class="when">${esc(e.institution)}, ${e.start} to ${e.end}</p></div>`).join('')),
-    section('Skills', `<dl class="cv-skills">${c.skills.map((g) => `<div><dt>${esc(g.label)}</dt><dd>${g.items.map(esc).join(', ')}</dd></div>`).join('')}</dl>`),
-    section('References', `<p class="cv-item">${esc(c.references.text)}</p>`),
-    section('Revisions', `<table class="cv-table"><thead><tr><th scope="col">Version</th><th scope="col">Date</th><th scope="col">Change</th></tr></thead><tbody>${c.revisions.map((r) => `<tr><td>${esc(r.version)}</td><td>${r.date}</td><td>${esc(r.note)}</td></tr>`).join('')}</tbody></table>`),
-  ].join('');
+  const sections = cvSections(c, 'industry') + revisionsTable(c);
   const labels = { industry: 'Download CV, experience first (PDF)', academic: 'Download CV, education first (PDF)' };
   const actions = pdfs.map((v) => `<a class="btn" href="/cv/${pdfName(v)}" download>${labels[v]}</a>`).join('') + `<a class="btn" href="mailto:${esc(site.email)}">Email</a>`;
   add({ url: '/cv/', kind: 'page', title: `CV | ${site.name}`, description: `CV of ${site.name}: ICT and registration work, education and technical skills.`, body: T('cv', { headline: c.person.headline, actions, sections }) });

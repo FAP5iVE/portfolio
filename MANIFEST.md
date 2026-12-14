@@ -1,13 +1,22 @@
-# Manifest: case study rewrite
+# Manifest
 
-Based on the Milestone 2 update zip. Only changed files are listed. Nothing needs deleting.
-
-| File | Status | Purpose |
-| --- | --- | --- |
-| `assets/css/pages.css` | changed | Diagram sizing |
-| `content/pages/hire.md` | changed | School work and backend work lead with the ERP; Smart Door and Fan marked built and working; PaStage marked early |
-| `content/work/5ivestack-school-erp.md` | changed | Case study rebuilt around registration, exams and finance; placement is now one short section; architecture diagram added |
-| `content/work/pastage.md` | changed | Draft: status idea, early setup only |
-| `content/work/smart-door-and-fan.md` | changed | Draft: status prototype, built and worked |
-| `README.md` | changed | This update |
-| `MANIFEST.md` | changed | This list |
+- `README.md`
+- `assets/cv/fyaupi-guthrie-mwenelupembe-cv-academic.pdf`
+- `assets/cv/fyaupi-guthrie-mwenelupembe-cv-academic.pdf.sha256`
+- `assets/cv/fyaupi-guthrie-mwenelupembe-cv-industry.pdf`
+- `assets/cv/fyaupi-guthrie-mwenelupembe-cv-industry.pdf.sha256`
+- `build.js`
+- `content/work/5ivestack-school-erp.md`
+- `content/work/smart-door-and-fan.md`
+- `data/cv.json`
+- `docs/DECISIONS.md`
+- `docs/PENDING.md`
+- `docs/SETUP.md`
+- `package.json`
+- `test/build.test.js`
+- `test/cv-pdf.test.js`
+- `tools/cv-pdf.js`
+- `tools/cv-render.js`
+- `tools/cv.js`
+- `tools/pages.js`
+- `tools/print/cv-pdf.css`

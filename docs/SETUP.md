@@ -121,7 +121,7 @@ In the project folder:
 $ npm run build
 ```
 
-You should see `Built 8 pages into dist/`, three warnings (two about CV PDFs that arrive in Milestone 3, one about placeholders to fill), and no errors.
+You should see `Built 9 pages into dist/`, one warning (placeholders still to fill), and no errors.
 
 ```
 $ npm run dev
@@ -133,7 +133,15 @@ Open http://localhost:8787 in Chrome. This build includes the draft case studies
 $ npm test
 ```
 
-Runs 26 checks: unit tests, HTML validation, accessibility rules in both themes, size budgets, the build rules. It opens Chrome briefly. All 26 should pass. If Chrome is installed somewhere unusual, set `CHROME_PATH` to its file and run again.
+Runs 29 checks: unit tests, HTML validation, accessibility rules in both themes, size budgets, the build rules. It opens Chrome briefly. All 29 should pass. If Chrome is installed somewhere unusual, set `CHROME_PATH` to its file and run again.
+
+### Make the CV PDFs (Milestone 3 onwards)
+
+```
+$ npm run cv:pdf
+```
+
+This needs Chrome installed, the same one `npm test` uses. It writes two PDFs into `assets/cv/` and a small `.sha256` file beside each. Run it again after **every** edit to `data/cv.json`, then commit the PDFs. If you forget, `npm run build` stops and tells you the PDF is out of date.
 
 ## Part F. Cloudflare (first deploy)
 
@@ -150,6 +158,7 @@ If you prefer Pages to Workers, the same repository works: choose Pages instead,
 
 ## Part G. At launch (Phase 5)
 
+0. Set `launched` to `true` in `data/site.json`. Make `contact.website` in `data/cv.json` equal `url` in `data/site.json`, run `npm run cv:pdf`, then `npm run build`. The build refuses to launch with any `[NEEDS: ...]` left on a published page, or with a stale CV PDF.
 1. Google Search Console: search.google.com/search-console, add the site as a URL-prefix property, verify with the HTML tag method (I will put the tag in the template), submit `sitemap.xml`.
 2. Bing Webmaster Tools: bing.com/webmasters, sign in with a Microsoft account, choose Import from Google Search Console.
 

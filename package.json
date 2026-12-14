@@ -19,6 +19,7 @@
     "build": "node build.js",
     "dev": "node --watch-path=content --watch-path=templates --watch-path=assets --watch-path=data --watch-path=tools --watch-path=build.js tools/dev.js",
     "preview": "node tools/serve.js",
+    "cv:pdf": "node tools/cv-pdf.js",
     "test": "node --test \"test/*.test.js\"",
     "check": "node build.js --strict && node --test \"test/*.test.js\""
   },

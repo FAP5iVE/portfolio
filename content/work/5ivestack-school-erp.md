@@ -95,7 +95,7 @@ The repository has three kinds of automated test, counted on 13 December 2026.
 
 Not covered: I found no test that imports the placement eligibility function, none for the Gemini service or the advisory prompt, and the browser tests do not touch the guardian portal, placement or payroll screens.
 
-[NEEDS: Run the unit, integration and browser suites once and replace the "about" counts with the exact totals and a pass or fail result.]
+[NEEDS: Run the unit, integration and browser suites once and replace the "about" counts with the exact totals and a pass or fail result. Integration tests skip when no test database is set. Five integration files (assetAdvances, budgetHardening, commitmentLifecycle, expensePayments, supplierInvoices) carry a note that they were written without a database to run them. If they pass now, nothing more to say; if any fail, tell me and I will reword this section.]
 
 ## Status
 

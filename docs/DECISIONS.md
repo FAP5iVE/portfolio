@@ -104,6 +104,14 @@ The hero uses the navy-suit portrait, cropped to 4:5 around the face so the bloc
 
 AVIF encoding of two photographs at three widths took 19 seconds per build, and the test suite builds a dozen times. `tools/images.js` now stores each encoded file in `node_modules/.cache/` keyed by the source photo's content hash, so only a changed photo is re-encoded. Change `CACHE_VERSION` in that file if the encoder settings change. Cloudflare's build starts with an empty cache and pays the 19 seconds once per deploy.
 
+## D23. CV PDFs: one renderer, two orders, committed with a hash
+
+The web CV page, the industry PDF and the academic PDF all come from one function, `tools/cv-render.js`, reading `data/cv.json`. That removes the usual failure where the PDF and the page drift apart. The two PDFs differ only in section order: industry leads with experience, academic leads with education and projects. Chrome (the one the tests already use) prints them with tags and a bookmark outline so screen readers and recruiters' parsers can read them; fonts are embedded. Chrome writes variable fonts as Type 3, which still extracts as text but does not look as sharp in some old viewers.
+
+The PDFs are committed to the repository, not built on Cloudflare, because Cloudflare's build machine has no Chrome. Next to each is a `.pdf.sha256` file holding a hash of the CV data. The build compares it with the current data: a stale PDF is an error, a missing one is a warning before launch and an error after. After any edit to `data/cv.json`, run `npm run cv:pdf` and commit the PDFs.
+
+The PDFs print the website address, so at launch `contact.website` in `data/cv.json` must equal `url` in `data/site.json`; the build refuses a launch where they differ. Would change if: the CV needs more than two pages, or Cloudflare's build gains Chrome (then the PDFs can be built there and left out of the repository).
+
 ## Open questions for you
 
 See the questions at the end of the Milestone 2 README. The build counts the remaining `[NEEDS: ...]` markers.

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFileSync, existsSync, writeFileSync, appendFileSync } from 'node:fs';
+import { readFileSync, existsSync, writeFileSync, appendFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { brotliCompressSync } from 'node:zlib';
 import { build, THEME_SCRIPT } from '../build.js';
@@ -90,7 +90,7 @@ test('launch: needs a real https url, fills the sitemap and canonical, and refus
   const bad = sandbox((r) => patchJson(r, 'data/site.json', (s) => { s.launched = true; s.url = null; }));
   await assert.rejects(build({ root: bad, quiet: true }), /"url" must be the https address/);
 
-  const root = sandbox((r) => patchJson(r, 'data/site.json', (s) => { s.launched = true; s.url = 'https://example.org'; }));
+  const root = sandbox((r) => { patchJson(r, 'data/site.json', (s) => { s.launched = true; s.url = 'https://example.org'; }); rmSync(join(r, 'assets/cv'), { recursive: true, force: true }); });
   const res = await build({ root, quiet: true });
   assert.ok(res.errors.some((e) => /NEEDS/.test(e)), 'placeholders block launch');
   assert.ok(res.errors.some((e) => /CV PDF missing/.test(e)), 'missing CV PDFs block launch');

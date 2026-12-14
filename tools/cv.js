@@ -9,7 +9,8 @@ export function publicCv(cv) {
   const strip = (p) => ({ ...p, source: undefined, confirm: undefined });
   return {
     person: cv.person,
-    contact: { email: cv.contact.email, phone: cv.contact.phone, whatsapp: cv.contact.whatsapp },
+    contact: { email: cv.contact.email, phone: cv.contact.phone, whatsapp: cv.contact.whatsapp, website: cv.contact.website, github: cv.contact.github, linkedin: cv.contact.linkedin },
+    projects: cv.projects || [],
     education: cv.education,
     experience: cv.experience.map((e) => ({ ...e, points: e.points.map((p) => strip(p)) })),
     skills: cv.skills.groups,

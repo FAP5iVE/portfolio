@@ -8,15 +8,18 @@
     "name": "Fyaupi Guthrie Mwenelupembe",
     "alternateName": "FAP5iVE",
     "headline": "Electronics and computer engineer building software and systems for Malawian institutions.",
-    "location": "Malawi",
+    "location": "Blantyre, Malawi",
     "timezone": "CAT (UTC+2)",
-    "summary": null
+    "summary": "Electronics and computer engineer. Worked in ICT at a hospital, a health sciences college and the National Registration Bureau, then built 5iveStack School ERP: registration, exams, finance and payroll for private schools in Malawi. Founder of 5iveStack Labs, a registered business."
   },
   "contact": {
     "email": "fyaupig@gmail.com",
     "phone": "+265 991 974 388",
     "whatsapp": "+265 991 974 388",
-    "postal": null
+    "postal": null,
+    "website": "https://portfolio.fyaupipembe.workers.dev",
+    "github": "https://github.com/FAP5iVE",
+    "linkedin": "https://www.linkedin.com/in/fyaupi-guthrie-mwenelupembe"
   },
   "education": [
     {
@@ -104,7 +107,7 @@
           "source": "both"
         },
         {
-          "text": "Played a pivotal role in the successful development of the hospital LAN.",
+          "text": "Took part in developing the hospital LAN.",
           "source": "cv2",
           "confirm": "Only in CV 2 and says 'pivotal'. Keep, shrink to what you did, or cut. Must be something you can show or explain."
         },
@@ -196,15 +199,33 @@
       "version": "0.3",
       "date": "2026-12-13",
       "note": "Phone and WhatsApp number added."
+    },
+    {
+      "version": "0.4",
+      "date": "2026-12-14",
+      "note": "Profile added, projects added, website and profile links added, location set to Blantyre. Hospital LAN line shortened."
     }
   ],
   "openItems": [
-    "summary: you write this. Two or three plain sentences, no banned words. The old CVs say 'Dedicated', 'committed to continuous learning' and 'challenging role'; none of that carries over.",
+    "Profile: drafted from your facts. Edit it freely; no banned words, please.",
     "Skills carried over without evidence on the site yet: Photoshop, MATLAB, Proteus, Cisco routers. Keep or cut.",
-    "St John's Hospital: confirm the 'pivotal role in the LAN' line (see the confirm note).",
+    "St John's Hospital: 'Took part in developing the hospital LAN' replaces 'pivotal role'. Confirm what you did, or cut the line.",
     "Postal address (C/O MUBAS) left out on purpose. Say if you want it back.",
     "'Masambiro Private Secondary School': your CVs write 'Masambiro p.v.t.'. I expanded it. Confirm the official name.",
     "Skills 'source' tags and 'confirm' notes are for you. The build script will strip them from the public page.",
     "Stack items added on your word ('yes' to the list). Each needs something on the site that shows it: Next.js, TypeScript, PostgreSQL and Firestore are covered by 5iveStack School ERP (formerly SMS Malawi); ESP32-C3 and RFID by Smart Door and Fan; C by Baremetal OS. Python, Kotlin and Git have no case study yet. Keep them only if you can discuss them."
+  ],
+  "projects": [
+    {
+      "name": "5iveStack School ERP",
+      "when": "2025 to present",
+      "text": "Registration, exams and results, finance and payroll, library, approvals and a guardian portal for private schools in Malawi. TypeScript, Next.js and PostgreSQL.",
+      "path": "/work/5ivestack-school-erp/"
+    },
+    {
+      "name": "Smart Door and Fan",
+      "when": "2026",
+      "text": "Home system on an ESP32-C3. An RFID card opens the door through a relay and motor, and temperature and PIR sensors run the fan only when the room is hot and occupied."
+    }
   ]
 }
