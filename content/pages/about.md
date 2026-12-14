@@ -4,9 +4,7 @@ summary: Who I am, how I got here, where I am heading and what I believe about e
 ---
 ## The short version
 
-I am an electronics and computer engineer in Malawi. I build software and systems for schools, colleges and other institutions: a school management system, a door and fan controller on an ESP32-C3 with RFID, and an operating system kernel written in C. My code is on GitHub as FAP5iVE, and I take on client work through my company, 5iveStack Labs.
-
-[NEEDS: Which town or city you are based in, if you want it stated.]
+I am an electronics and computer engineer based in Blantyre, Malawi. I build software and systems for schools, colleges and other institutions: a school ERP, a home door and fan controller on an ESP32-C3 with RFID, a minibus fare guide for Blantyre, and an operating system kernel written in C. My code is on GitHub as FAP5iVE. I founded 5iveStack Labs, a registered business, and take on client work through it.
 
 ## The road
 
@@ -18,14 +16,24 @@ In mid 2024 I spent three months as an intern at the National Registration Burea
 
 Those three jobs have one thing in common: the software was already there, and people depended on it being right and being up. I now build the software, and I build it with that in mind.
 
+After a school project for a primary school, a conversation with a school director about what private school management lacks pushed me to start my own. I began planning it in December 2025. It is now 5iveStack School ERP.
+
 ![Fyaupi smiling through a cardboard photo frame made to look like a social media post, reading Geek Quest 2026, Beyond the Code, in front of a stone wall.](geek-quest-2026.jpg)
 
-[NEEDS: One line on what you did at Geek Quest MW 2026: attended, spoke, competed or volunteered.]
+I attended Geek Quest MW 2026.
 
 ## Where I am heading
 
-[NEEDS: One paragraph on the research and study direction you want, for scholarship readers. Choose what is truly yours: connectivity-limited systems, embedded access control, operating system fundamentals, or something else. Candidates are in the chat.]
+I want to study two things that meet in Malawi. The first is systems that work when the internet is expensive: what a page, an update or a notification costs a person who pays for data, and what a system should do when the connection drops. I weigh every page of this site in kilobytes for that reason, and I run the school ERP on free hosting, which forces the same discipline. The second is operating system fundamentals: what a kernel does between the hardware and the programs on it, which I am learning by writing one in C on bare metal.
+
+[NEEDS: What you want to study next and where, in one sentence: a degree, a research area, a university or supervisor.]
 
 ## What I believe about engineering
 
-[NEEDS: Three or four opinions, each labelled as an opinion and tied to something you built or saw. Candidates are in the chat.]
+These are opinions. Each comes from something I built.
+
+**A language model should surface options and trade-offs, never hold final authority over consequential decisions.** In the school ERP, a student's university eligibility is computed by code on the server. The language model only turns that result into plain words, and the page works without it.
+
+**A school system should never bill a family without deterministic validation and a human audit trail.** What a family owes is the one number a school system has to be able to defend. The ERP's financial audit log is built as an unbroken chain, and its integration tests check that it cannot be edited or emptied.
+
+**A free-tier limit is an architectural boundary that demands leaner design, not an excuse for degraded reliability.** The ERP runs on Vercel's Hobby plan, so each call to the language model gives up after seven seconds, never retries, and falls back to plain text.

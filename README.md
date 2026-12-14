@@ -1,72 +1,61 @@
-# FAP5iVE portfolio: Milestone 2 (delta)
+# FAP5iVE portfolio: Milestone 2 update
 
-13 December 2026. Your photos, your contact details, and the first drafts of About, Hire and the SMS Malawi case study.
-
-This zip holds only new and changed files. Milestone 1 is the base; everything not listed in `MANIFEST.md` is unchanged.
+14 December 2026. Your answers are in: the three pages now carry your facts and your words, and the project is renamed 5iveStack School ERP.
 
 ## Apply it
 
-1. Unzip into your `portfolio` folder, replacing files when asked. No wrapper folder, so everything lands in place.
-2. In a terminal in that folder:
+1. Delete `content/work/sms-malawi.md` from your `portfolio` folder. The case study now lives at `content/work/5ivestack-school-erp.md`, so its address is `/work/5ivestack-school-erp/`.
+2. Unzip into the folder, replacing files when asked. No wrapper folder.
+3. In a terminal in that folder:
 
 ```
 $ npm run build
 $ npm test
-$ npm run dev
 ```
 
-   `npm run build` ends with `Built 9 pages` and warnings about the two missing CV PDFs (Milestone 3), one word in the CV, and the remaining `[NEEDS: ...]` markers. `npm test` reports 26 passing. The first build takes about 20 seconds because it encodes the photos; later builds take under a second. `npm run dev` serves http://localhost:8787.
+   `npm run build` ends with `Built 9 pages`. `npm test` reports 26 passing.
 
-3. Save and publish:
+4. Publish:
 
 ```
 $ git add -A
-$ git commit -m "Milestone 2: photos, contact details, About, Hire, SMS Malawi drafts"
+$ git commit -m "Milestone 2 update: About, Hire and school ERP case study from my answers"
 $ git push
 ```
 
-   Cloudflare rebuilds from the push. Check https://portfolio.fyaupipembe.workers.dev about a minute later. The site is still marked `noindex`, so search engines will not list it.
-
 ## What changed
 
-- **Hero portrait.** The navy suit photo, cropped to 4:5 around your face. 21 KB on a desktop screen (AVIF), 9 KB on a small phone. Alt text is in `data/site.json`.
-- **About.** The Geek Quest MW 2026 photo, cropped square. All image metadata, including any GPS position, is stripped before the photos enter the repository.
-- **Contact.** Phone and WhatsApp +265 991 974 388, LinkedIn in the footer and on the Hire page, the workers.dev address in `data/site.json`. The number appears in the hero, on Hire, and in `data/cv.json` for the CV PDFs.
-- **Hire.** Reply time written as: within an hour on working days, Monday to Friday, 08:00 to 17:00 Central Africa Time, otherwise the next working morning. Change it if it is not what you will keep to.
-- **SMS Malawi** is now published on the preview site (it was a draft), so Hire can link to it. It still carries visible `[NEEDS: ...]` markers, which show in red.
-- **Build.** Encoded photos are cached, so builds and tests stay fast (D22). Tests updated for the case study no longer being a draft.
+- **About.** Blantyre; the founding story of the ERP; "I attended Geek Quest MW 2026"; a research direction on costly internet and operating systems; your three beliefs in your wording, each tied to something in the code.
+- **Hire.** Smart Door and Fan and PaStage described from your notes. 5iveStack Labs called a registered business you founded.
+- **Case study.** Renamed. The three placement statuses (pending approval, confirmed, rejected) come from your schema. The decisions section now rests on what the code says: the server recomputes eligibility and ignores the browser's verdict, the model has a seven second limit, and the page falls back to plain text. The tests section reports what I counted in the repository.
+- **Firestore.** The plan assumed a PostgreSQL and Firestore split of content. Your answer shows there is none, so the page says Firebase is used for sign-in only and every record is in PostgreSQL.
 
-14 `[NEEDS: ...]` markers remain. Launching is blocked until they are gone.
+## Check before launch
 
-## Things to know
+- The tests section gives counts I made by reading the repository (about 2,600 unit tests in 179 files, 180 integration tests in 21 files, 16 browser tests). I did not run them. A marker on the page asks you to run each suite and put in the exact totals.
+- The page says I found no test that imports the eligibility function, and none for the Gemini service. If either exists, tell me and I will remove that sentence.
+- "Those three jobs have one thing in common" on About is still my reading of your jobs.
+- Your repository has no README, and the case study links to it. The plan called for one with a description and screenshots. Visitors who follow the link will see only the code.
+- The page header year is 2025, from your planning date.
 
-- **Your phone number is now in a public repository and on a public page.** That was your decision, and `docs/DECISIONS.md` D14 says how to undo it: set `phone` and `whatsapp` to `null` in `data/site.json`. Referee details are in neither file.
-- **Lines I wrote that are interpretation, not fact from your CV.** Confirm or change each before launch: the paragraph on About beginning "Those three jobs have one thing in common"; "The model explains, the code decides" in the case study (I inferred it from "Gemini as a narration layer"); the monitoring description; the three-line trade-off on typed fines.
-- **Not verified:** the GitHub Actions run and the Cloudflare rebuild; whether the SMS Malawi repository is public (the case study links to it).
+## Screenshots to take for the case study
 
-## Questions for you
+Use the demo with seeded data. Take them at 1440 px wide, except the last, which is a phone. Send them as PNG files.
 
-Answer by number. Short answers are fine; I will turn them into prose in your voice.
+1. The placement advisory result for a seeded student: eligibility, the working and the plain-language explanation. This is the page the whole case study argues for.
+2. The placements list showing all three statuses side by side.
+3. The admissions application form, on a step with the village and National ID fields.
+4. A finance screen showing the audit log or a ledger, to back the belief about audit trails.
+5. The library fines tab, showing typed fines on one loan.
+6. The guardian portal on a phone, showing one child's information.
 
-**About**
-1. Which town or city are you based in, and do you want it on the page?
-2. Where heading: which of these are truly yours? (a) Systems for places with weak or costly internet: SMS Malawi on free hosting, with the NCHE application online only. (b) Embedded access control: ESP32-C3 and RFID. (c) Operating system fundamentals: Baremetal OS in C. Pick one or two and say what you want to study.
-3. What I believe: pick three or rewrite them. Each ties to something you built. (a) A language model should explain a decision, never make it. (b) A school system should never charge a family a number nobody checked. (c) A free-tier limit is a design constraint, not an excuse. (d) Log every machine you own; an inventory is the cheapest security you can buy.
-4. What did you do at Geek Quest MW 2026: attend, speak, compete, volunteer?
+Check each for real names, email addresses or keys before sending. Seeded names are fine.
 
-**Hire**
-5. Smart Door and Fan: what does it do today, in one sentence, and is it an idea, a prototype or in use?
-6. PaStage: what is it, and what problem does it solve?
-7. Is 5iveStack Labs registered, or a name you work under? I have only said "my company".
+## Still needed from you
 
-**SMS Malawi**
-8. Why did you build it, and who first?
-9. What lives in Firestore, and why is it not in PostgreSQL?
-10. What are the three placement statuses?
-11. What do the integration tests cover, roughly how many are there, and what is not tested?
-12. The live demo address, the year you started, and whether the repository is public.
-13. Four to six screenshots from the demo (seed data only), and what you want each to show.
-
-## Next
-
-When you answer these, I will write the final prose, remove the markers, and move to Milestone 3: the two CV PDFs. That milestone also needs the CV details settled: the St John's LAN line, and whether Photoshop, MATLAB, Proteus and Cisco routers stay.
+1. The exact totals from running the three test suites (`pnpm --filter web test:unit`, `test:integration` with `TEST_DATABASE_URL` set, and the Playwright suite).
+2. The six screenshots.
+3. What you want to study next and where, in one sentence, for About.
+4. Whether Smart Door and Fan is built and working, a prototype or a design.
+5. What works in PaStage today, and whether it is a web app, an API or both.
+6. A rough sketch of how the ERP fits together, with a photo of it as good as anything. I will draw it properly.

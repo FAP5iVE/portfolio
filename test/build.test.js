@@ -17,15 +17,15 @@ test('build: a normal build has no errors and makes every page type', async () =
     assert.ok(existsSync(join(root, 'dist', p)), `${p} exists`);
   }
   assert.equal(existsSync(join(root, 'dist/work/smart-door-and-fan/index.html')), false, 'drafts stay out of a normal build');
-  assert.ok(existsSync(join(root, 'dist/work/sms-malawi/index.html')), 'a case study with draft: false is published');
-  assert.match(read(root, 'index.html'), /href="\/work\/sms-malawi\/"/);
+  assert.ok(existsSync(join(root, 'dist/work/5ivestack-school-erp/index.html')), 'a case study with draft: false is published');
+  assert.match(read(root, 'index.html'), /href="\/work\/5ivestack-school-erp\/"/);
 });
 
 test('build: --drafts adds case studies and the post', async () => {
   const root = sandbox();
   const r = await build({ root, drafts: true, quiet: true });
   assert.deepEqual(r.errors, []);
-  assert.ok(existsSync(join(root, 'dist/work/sms-malawi/index.html')));
+  assert.ok(existsSync(join(root, 'dist/work/5ivestack-school-erp/index.html')));
   assert.ok(existsSync(join(root, 'dist/writing/how-this-site-is-built/index.html')));
 });
 

@@ -205,6 +205,6 @@
     "Postal address (C/O MUBAS) left out on purpose. Say if you want it back.",
     "'Masambiro Private Secondary School': your CVs write 'Masambiro p.v.t.'. I expanded it. Confirm the official name.",
     "Skills 'source' tags and 'confirm' notes are for you. The build script will strip them from the public page.",
-    "Stack items added on your word ('yes' to the list). Each needs something on the site that shows it: Next.js, TypeScript, PostgreSQL and Firestore are covered by SMS Malawi; ESP32-C3 and RFID by Smart Door and Fan; C by Baremetal OS. Python, Kotlin and Git have no case study yet. Keep them only if you can discuss them."
+    "Stack items added on your word ('yes' to the list). Each needs something on the site that shows it: Next.js, TypeScript, PostgreSQL and Firestore are covered by 5iveStack School ERP (formerly SMS Malawi); ESP32-C3 and RFID by Smart Door and Fan; C by Baremetal OS. Python, Kotlin and Git have no case study yet. Keep them only if you can discuss them."
   ]
 }

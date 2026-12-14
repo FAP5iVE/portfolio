@@ -6,7 +6,7 @@ import { build } from '../build.js';
 import { serve } from '../tools/serve.js';
 import { sandbox, launch } from './helpers.js';
 
-const PAGES = ['/', '/work/', '/work/sms-malawi/', '/writing/', '/writing/how-this-site-is-built/', '/about/', '/cv/', '/hire/', '/colophon/', '/404.html'];
+const PAGES = ['/', '/work/', '/work/5ivestack-school-erp/', '/writing/', '/writing/how-this-site-is-built/', '/about/', '/cv/', '/hire/', '/colophon/', '/404.html'];
 let ctx;
 test.before(async () => {
   const root = sandbox();
