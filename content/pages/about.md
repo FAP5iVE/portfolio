@@ -1,10 +1,10 @@
 ---
 title: About
-summary: Who I am, how I got here, where I am heading and what I believe about engineering.
+summary: Who I am, how I got here, what I am studying and what I believe about engineering.
 ---
 ## The short version
 
-I am an electronics and computer engineer based in Blantyre, Malawi. I build software and systems for schools, colleges and other institutions: a school ERP, a home door and fan controller on an ESP32-C3 with RFID, a minibus fare guide for Blantyre, and an operating system kernel written in C. My code is on GitHub as FAP5iVE. I founded 5iveStack Labs, a registered business, and take on client work through it.
+I am an electronics and computer engineer based in Blantyre, Malawi. I build software and systems for schools, colleges and other institutions: a school ERP, a door and fan controller on an ESP32 with RFID, built in a team of three, and a small ARM64 operating system kernel, written as a pair project. A minibus fare guide for Blantyre is at its first stage. My code is on GitHub as FAP5iVE. I founded 5iveStack Labs, a registered business, and take on client work through it.
 
 ## The road
 
@@ -22,11 +22,9 @@ After a school project for a primary school, a conversation with a school direct
 
 I attended Geek Quest MW 2026.
 
-## Where I am heading
+## What I am studying
 
-I want to study two things that meet in Malawi. The first is systems that work when the internet is expensive: what a page, an update or a notification costs a person who pays for data, and what a system should do when the connection drops. I weigh every page of this site in kilobytes for that reason, and I run the school ERP on free hosting, which forces the same discipline. The second is operating system fundamentals: what a kernel does between the hardware and the programs on it, which I am learning by writing one in C on bare metal.
-
-[NEEDS: What you want to study next and where, in one sentence: a degree, a research area, a university or supervisor.]
+I am studying for a Bachelor's degree in Electronics and Computer Engineering, after a diploma in the same subject. Two questions interest me beyond the coursework. The first is systems that work when the internet is expensive: what a page, an update or a notification costs a person who pays for data, and what a system should do when the connection drops. I weigh every page of this site in kilobytes for that reason, and I run the school ERP on free hosting, which forces the same discipline. The second is operating system fundamentals: what a kernel does between the hardware and the programs on it, which I studied on a pair project to build a small kernel for ARM64.
 
 ## What I believe about engineering
 

@@ -1,27 +1,30 @@
-# Milestone 3: CV PDFs
+# Milestone 4: projects written from the repositories
 
-Unzip over your `portfolio` folder, replacing files when asked.
+Unzip over your `portfolio` folder and replace files when asked. Apply after the Milestone 3 zip.
 
-## What this adds
+## What this contains
 
-- Two downloadable CV PDFs, industry and academic, made from the same `data/cv.json` as the web CV page. A4, two pages each, tagged for screen readers, text selectable, about 224 KB each.
-- A "Download CV" link on the CV page.
-- A build check that refuses a PDF older than the CV data.
-- Smart Door and Fan: year set to 2026; stack list now only names what you described.
-- `docs/PENDING.md`: the running list of screenshots, photos and answers I still need.
-- ERP case study: the test placeholder now names the five integration files marked "written, not run".
+- **Team work is labelled as team work** (see D24 in `docs/DECISIONS.md`). Smart Door and Fan, Baremetal OS and Pocket Budget no longer read as sole work, on the project pages, About, Hire and the CV.
+- **Baremetal OS** case study, written from the code. It is an ARM64 kernel, not x86_64. Draft until you fill in your part.
+- **Smart Door and Fan** page rewritten from the sketch in the repository. Draft.
+- **PaStage** page now says what the repository contains. Draft.
+- **Pocket Budget** and **StudyNotes** pages. Drafts.
+- **CV:** Bachelor's degree (MUBAS, 2025 to 2028 expected) added; Baremetal OS and Android coursework added; both PDFs rebuilt (still two pages each).
+- **About:** the study-direction section is replaced with what you are studying now.
+- **docs/PENDING.md:** the updated list of what I still need.
+
+Draft pages stay out of the public build, so the live site changes only on About, Hire and the CV.
 
 ## Apply
 
 ```
-npm run cv:pdf
 npm run build
 npm test
 git add -A
-git commit -m "Milestone 3: CV PDFs"
+git commit -m "Milestone 4: projects from repositories, Bachelor's degree on CV"
 git push
 ```
 
-`npm run cv:pdf` needs Chrome installed. The PDFs in this zip are already built, so you can skip it unless you edit `data/cv.json`. After any edit to that file, run it again and commit the PDFs.
+The PDFs in this zip are already built from this `data/cv.json`. If you edit that file, run `npm run cv:pdf` first.
 
-Expected: build says `Built 9 pages` with one warning (placeholders). `npm test` shows 29 pass.
+Expected: `npm test` shows 29 pass. To read the draft pages locally run `node build.js --drafts --out preview` and open `preview/index.html`.

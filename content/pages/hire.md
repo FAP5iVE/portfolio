@@ -12,9 +12,9 @@ Schools keep records that other people rely on: who is enrolled, what they score
 
 ### Access control and simple automation
 
-Access control starts with three questions: who is allowed in, what happens when something fails, and how a person is added or removed. Smart Door and Fan is a home system I designed, built and tested on an ESP32-C3. A card held to an RFID reader opens the door, driven by a relay and a motor. A temperature sensor and a PIR sensor, which detects a person, control the fan: it runs only when the room is hot and someone is in it. A hot, empty room stays off; a person walking into a hot room starts the fan. It worked.
+Access control starts with three questions: who is allowed in, what happens when something fails, and how a person is added or removed. Smart Door and Fan is a three-person team project on an ESP32. A card held to an RFID reader opens a door through a relay and a servo, and a motion sensor runs a fan. The prototype worked.
 
-[NEEDS: Two or three photos of the build, and one line on what you tested.]
+[NEEDS: Two or three photos of the build, and one line on what you did on the team.]
 
 ### ICT infrastructure and labs
 

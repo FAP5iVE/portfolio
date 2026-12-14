@@ -112,6 +112,10 @@ The PDFs are committed to the repository, not built on Cloudflare, because Cloud
 
 The PDFs print the website address, so at launch `contact.website` in `data/cv.json` must equal `url` in `data/site.json`; the build refuses a launch where they differ. Would change if: the CV needs more than two pages, or Cloudflare's build gains Chrome (then the PDFs can be built there and left out of the repository).
 
+## D24. Shared work is labelled as shared, and every claim is checked against the repository
+
+Smart Door and Fan (three people), Baremetal OS (two), and Pocket Budget (ten contributors) are team projects. An early draft of this site wrote them in the first person as sole work, which is the kind of claim a recruiter or lecturer can disprove in a minute by opening the repository. The rule now: a team project says so on its page, on the CV and on About; the page states only what the code and the Git history show, in the author's own words only for the "My part" section; and anything the repository cannot show is left as a `[NEEDS: ...]` note until the author supplies it. Limits found in the code are published, because a case study that lists them is more credible than one that does not. Would change if: the author supplies his part for each project, in which case that section is written and the placeholder removed.
+
 ## Open questions for you
 
 See the questions at the end of the Milestone 2 README. The build counts the remaining `[NEEDS: ...]` markers.
