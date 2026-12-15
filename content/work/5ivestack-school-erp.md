@@ -24,23 +24,35 @@ The demo runs on seeded data. Scripts generate the students, staff, fees and gra
 
 ## The shape of the system
 
-[NEEDS: Screenshots, grouped by the headings below. Suggestions are in the chat.]
+The screens below come from a demo database of invented people and records. The real school's name and logo are masked out of the screenshots.
 
 **Registration.** A public application page feeds a review queue. Staff admit an applicant and the application becomes a student record, with the same fields, so nothing is retyped. Registration numbers are generated per year, and two admissions at the same moment cannot receive the same number: the service retries on a unique-constraint collision.
 
+![The public application form, step 1 of 6, titled Apply for Admission. A step list on the left runs Personal, Contact, Academic, Guardian, Welfare, Review. The form asks for names, date of birth, sex, nationality, district of origin and optional ID details.](erp-register.png)
+
 **Exams and results.** A school keeps its own list of who is registered with the national examinations board, and marks entry for the national examinations is allowed only for a student on that list. Grading scales are set per track in Settings, and the computed results read them. The default MSCE scale follows the real MANEB definitions: grades 1 and 2 are distinctions, 3 to 6 credits, 7 and 8 passes, and only 9 fails. Report cards come in four layouts, for the school's own JCE and MSCE tracks and for the national JCE and MSCE results, with the best-six MSCE aggregate worked out by the system. Transcripts and end-of-year promotion run from the same results.
+
+![A student's results page for Term 1: average 64.9 percent, overall grade C, position 11 of 22 against a class average of 63 percent, then a subject table with average, grade and pass or fail. English shows 0.0 percent and a fail.](erp-results.png)
 
 **Finance.** The deepest part of the system, described in its own section below.
 
+![A guardian's view of one child's fees: an outstanding balance of MK 0, one paid term invoice of MK 278,500 and two bank transfers listed under payments received.](erp-fees.png)
+
 **People and operations.** Staff records, leave and payroll. Attendance, timetable and a school calendar. A library with borrowing, typed fines and a digital library. Assets, inventory and stocktakes. Announcements and push notifications. A student risk score, computed in one place so every screen agrees.
 
+![The library page: 1,302 books, 16 on loan, 32 overdue, 2 digital files and MK 165,850 in pending fines, above a searchable catalogue with copies available per title.](erp-library.png)
+
 **Approvals.** Each module keeps the state of its own requests. A registry of adapters turns them into one queue, so a head can review admissions, academic, finance, payroll, HR, library, procurement and announcement requests in one place without a central table that every module would have to be rewritten around.
+
+![The head's dashboard for Term 1: 143 active students, 95.4 percent attendance, 94.3 percent pass rate and an 82.2 percent fee collection rate, with a list of overdue loans, overdue invoices and pending approvals below.](erp-leadership.png)
 
 **Guardians.** A guardian account is created only through an invitation, holds no staff permissions, and can reach nothing except its own children's pages and a short list of self-service endpoints.
 
 **The public website.** Admissions, news, events, notices, a gallery and leadership pages, in the school's brand.
 
 **Monitoring.** An administrator tab for errors and deployment status.
+
+![The system health tab: PostgreSQL on Neon, Cloudflare R2 storage, Firestore, Resend email and push notifications, each reported Ok with a response time.](erp-health.png)
 
 ## Finance in depth
 

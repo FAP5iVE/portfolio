@@ -60,9 +60,9 @@ I rendered four Night palettes on the real home page, desktop and phone (`lab/ni
 Applied: B is the Night theme. To switch, edit the second value in the seven `light-dark()` lines in `assets/css/tokens.css`; a test checks contrast on whatever you put there. Day is unchanged: white, condensed 900-weight name, one red block.
 
 Also applied: no 01/02/03 numbering (rows lead with the year), no all-caps labels except the name, status shown as the word plus a square (solid when live, hollow when not), monospace used only for code and nowhere as decoration.
-## D12. Domain: OPEN, not before launch is stable
+## D12. Domain: a .com on Cloudflare, bought later
 
-Dynadot lists `.mw`, `.co.mw`, `.org.mw` and others at US$59.96 a year, renewal the same, and states that privacy protection is not allowed on `.mw`. If that holds across registrars, your registration details could be public. A `.com` or `.dev` costs a fraction and supports privacy. My suggestion: launch on the free address, then decide between `fap5ive` on a common extension and a `.mw` name once you have checked what registration details are published.
+Dynadot lists `.mw`, `.co.mw`, `.org.mw` and others at US$59.96 a year, renewal the same, and states that privacy protection is not allowed on `.mw`. If that holds across registrars, your registration details could be public. A `.com` or `.dev` costs a fraction and supports privacy. Decision (15 December 2026): you will buy a `.com` through Cloudflare when you can pay in foreign currency, and stay on workers.dev until then. Original suggestion: launch on the free address, then decide between `fap5ive` on a common extension and a `.mw` name once you have checked what registration details are published.
 
 ## D13. Analytics: none at launch
 
@@ -114,7 +114,11 @@ The PDFs print the website address, so at launch `contact.website` in `data/cv.j
 
 ## D24. Shared work is labelled as shared, and every claim is checked against the repository
 
-Smart Door and Fan (three people), Baremetal OS (two), and Pocket Budget (ten contributors) are team projects. An early draft of this site wrote them in the first person as sole work, which is the kind of claim a recruiter or lecturer can disprove in a minute by opening the repository. The rule now: a team project says so on its page, on the CV and on About; the page states only what the code and the Git history show, in the author's own words only for the "My part" section; and anything the repository cannot show is left as a `[NEEDS: ...]` note until the author supplies it. Limits found in the code are published, because a case study that lists them is more credible than one that does not. Would change if: the author supplies his part for each project, in which case that section is written and the placeholder removed.
+Smart Door and Fan (a student group), Baremetal OS (two), and Pocket Budget (ten contributors) are team projects. An early draft of this site wrote them in the first person as sole work, which is the kind of claim a recruiter or lecturer can disprove in a minute by opening the repository. The rule now: a team project says so on its page, on the CV and on About; the page states only what the code and the Git history show, in the author's own words only for the "My part" section; and anything the repository cannot show is left as a `[NEEDS: ...]` note until the author supplies it. Limits found in the code are published, because a case study that lists them is more credible than one that does not. Would change if: the author supplies his part for each project, in which case that section is written and the placeholder removed.
+
+## D25. Screenshots are shown wide, masked, and linked to the full size
+
+A 1920 px interface screenshot shrunk to the text column is about a third of its size, and its small type cannot be read. Screenshots (PNG sources) now render at up to 62rem, with a thin border, and link to the largest encoded copy. Photos stay at text width. The real school's logo and name were painted over with the sidebar's own background colour, not replaced by a made-up brand, and window title bars and taskbars were cropped. The screens are chosen to show the breadth of the system (registration, exams, finance, leadership, library, operations) and not to hide faults: the English 0.0% row stays, and a screen with a visible "Invalid Date" bug was left out until it is fixed. Would change if: screenshots are no longer taken at 1920 px, or the school agrees to be named.
 
 ## Open questions for you
 

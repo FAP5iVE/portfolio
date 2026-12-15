@@ -63,6 +63,11 @@ export async function build({ root = '.', out = 'dist', drafts = false, strict =
   const imageHtml = (href, alt, file) => {
     const e = images[href];
     if (!e) throw new Error(`${file}: image "${href}" not found in assets/img/src/.`);
+    // Screenshots (png sources) are shown wider than the text and link to the largest copy, so small interface text stays legible.
+    if (/\.png$/i.test(href)) {
+      const big = e.files.filter((x) => x.format === 'jpg').at(-1);
+      return `<a class="shot" href="/assets/img/${big.file}">${picture(e, alt, { sizes: '(min-width: 66rem) 62rem, calc(100vw - 2rem)' })}</a>`;
+    }
     return picture(e, alt, { sizes: '(min-width: 44rem) 40rem, calc(100vw - 2rem)' });
   };
   const needsMark = (h) => h.replace(/\[NEEDS:([^\]]*)\]/g, '<span class="needs">[NEEDS:$1]</span>');

@@ -10,7 +10,7 @@
     "headline": "Electronics and computer engineer building software and systems for Malawian institutions.",
     "location": "Blantyre, Malawi",
     "timezone": "CAT (UTC+2)",
-    "summary": "Electronics and computer engineer. Worked in ICT at a hospital, a health sciences college and the National Registration Bureau, then built 5iveStack School ERP: registration, exams, finance and payroll for private schools in Malawi. Founder of 5iveStack Labs, a registered business."
+    "summary": "Electronics and computer engineer in Blantyre, Malawi, studying for a Bachelor of Engineering at MUBAS. Over two years of ICT work at a hospital, a health sciences college and the National Registration Bureau taught me how much people lean on systems that must be right and stay up. I now build such systems: 5iveStack School ERP runs registration, exams, finance and payroll for private schools in Malawi. Founder of 5iveStack Labs, a registered business."
   },
   "contact": {
     "email": "fyaupig@gmail.com",
@@ -23,7 +23,7 @@
   },
   "education": [
     {
-      "qualification": "Bachelor's degree in Electronics and Computer Engineering",
+      "qualification": "Bachelor of Engineering in Electronics and Computer Engineering",
       "institution": "Malawi University of Business and Applied Sciences",
       "start": "2025",
       "end": "2028 (expected)"
@@ -114,8 +114,7 @@
         },
         {
           "text": "Took part in developing the hospital LAN.",
-          "source": "cv2",
-          "confirm": "Only in CV 2 and says 'pivotal'. Keep, shrink to what you did, or cut. Must be something you can show or explain."
+          "source": "cv2"
         },
         {
           "text": "Gave IT support to staff.",
@@ -152,7 +151,7 @@
       {
         "label": "Embedded and hardware",
         "items": [
-          "ESP32",
+          "ESP32-C3",
           "RFID",
           "Arduino",
           "Raspberry Pi",
@@ -179,8 +178,6 @@
       {
         "label": "Other tools",
         "items": [
-          "MATLAB",
-          "Adobe Photoshop",
           "Microsoft Office"
         ]
       }
@@ -215,13 +212,14 @@
       "version": "0.5",
       "date": "2026-12-14",
       "note": "Bachelor's degree in progress added to education. Group projects labelled as team or pair work. Baremetal OS and Android coursework added to projects."
+    },
+    {
+      "version": "0.6",
+      "date": "2026-12-15",
+      "note": "Profile rewritten and now mentions the Bachelor of Engineering. Degree name confirmed. MATLAB and Photoshop dropped from skills. Smart Door and Fan labelled a group of four, with ESP32-C3."
     }
   ],
   "openItems": [
-    "Bachelor's degree: institution (MUBAS) and years (2025 to 2028) come from your answers. Confirm the qualification wording, for example Bachelor of Engineering or Bachelor of Science.",
-    "Profile: drafted from your facts. Edit it freely; no banned words, please.",
-    "Skills carried over without evidence on the site yet: Photoshop, MATLAB, Proteus, Cisco routers. Keep or cut.",
-    "St John's Hospital: 'Took part in developing the hospital LAN' replaces 'pivotal role'. Confirm what you did, or cut the line.",
     "Postal address (C/O MUBAS) left out on purpose. Say if you want it back.",
     "'Masambiro Private Secondary School': your CVs write 'Masambiro p.v.t.'. I expanded it. Confirm the official name.",
     "Skills 'source' tags and 'confirm' notes are for you. The build script will strip them from the public page.",
@@ -236,8 +234,8 @@
     },
     {
       "name": "Smart Door and Fan",
-      "when": "2026, team of three",
-      "text": "Prototype on an ESP32. An RFID card opens a door through a relay and servo, and a motion sensor runs a fan.",
+      "when": "2026, group of four",
+      "text": "Prototype on an ESP32-C3. An RFID card opens a door through a relay, a motion sensor runs a fan, and a Blynk dashboard logs entries and controls both.",
       "path": "/work/smart-door-and-fan/"
     },
     {

@@ -146,5 +146,5 @@ test('work list: projects with an order come first, then the rest by year', asyn
   await build({ root, quiet: true });
   const slugs = [...read(root, 'work/index.html').matchAll(/class="row-title"><a href="\/work\/([a-z0-9-]+)\//g)].map((m) => m[1]);
   assert.deepEqual(slugs.slice(0, 3), ['5ivestack-school-erp', 'baremetal-os', 'smart-door-and-fan']);
-  assert.equal(slugs.length, 6, 'all six projects are listed');
+  assert.equal(slugs.length, 7, 'all seven projects are listed');
 });

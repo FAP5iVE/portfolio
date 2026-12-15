@@ -4,7 +4,7 @@ summary: Who I am, how I got here, what I am studying and what I believe about e
 ---
 ## The short version
 
-I am an electronics and computer engineer based in Blantyre, Malawi. I build software and systems for schools, colleges and other institutions: a school ERP, a door and fan controller on an ESP32 with RFID, built in a team of three, and a small ARM64 operating system kernel, written as a pair project. A minibus fare guide for Blantyre is at its first stage. My code is on GitHub as FAP5iVE. I founded 5iveStack Labs, a registered business, and take on client work through it.
+I am an electronics and computer engineer based in Blantyre, Malawi. I build software and systems for schools, colleges and other institutions: a school ERP, a door and fan controller on an ESP32-C3 with RFID, built in a student group, and a small ARM64 operating system kernel, written as a pair project. A minibus fare guide for Blantyre is at its first stage. My code is on GitHub as FAP5iVE. I founded 5iveStack Labs, a registered business, and take on client work through it.
 
 ## The road
 
@@ -14,7 +14,7 @@ From August 2022 to April 2024 I was ICT Officer Assistant at Ekwendeni College 
 
 In mid 2024 I spent three months as an intern at the National Registration Bureau, registering new citizens and correcting their details in the Bureau's database system. Again, nothing about the system itself belongs on a public page.
 
-Those three jobs have one thing in common: the software was already there, and people depended on it being right and being up. I now build the software, and I build it with that in mind.
+At the hospital I entered records into a system where a wrong entry would be found later, by someone else. At the National Registration Bureau I corrected citizens' details in a national database, where the same was true. At the college I monitored the network so that staff and students could carry on with their work. None of that software was mine, but I saw what it asks of the people who run it: it has to be right, and it has to be up. Now that I write the software, those are the two things I check first.
 
 After a school project for a primary school, a conversation with a school director about what private school management lacks pushed me to start my own. I began planning it in December 2025. It is now 5iveStack School ERP.
 
@@ -24,7 +24,7 @@ I attended Geek Quest MW 2026.
 
 ## What I am studying
 
-I am studying for a Bachelor's degree in Electronics and Computer Engineering, after a diploma in the same subject. Two questions interest me beyond the coursework. The first is systems that work when the internet is expensive: what a page, an update or a notification costs a person who pays for data, and what a system should do when the connection drops. I weigh every page of this site in kilobytes for that reason, and I run the school ERP on free hosting, which forces the same discipline. The second is operating system fundamentals: what a kernel does between the hardware and the programs on it, which I studied on a pair project to build a small kernel for ARM64.
+I am studying for a Bachelor of Engineering in Electronics and Computer Engineering, after a diploma in the same subject. Two questions interest me beyond the coursework. The first is systems that work when the internet is expensive: what a page, an update or a notification costs a person who pays for data, and what a system should do when the connection drops. I weigh every page of this site in kilobytes for that reason, and I run the school ERP on free hosting, which forces the same discipline. The second is operating system fundamentals: what a kernel does between the hardware and the programs on it, which I studied on a pair project to build a small kernel for ARM64.
 
 ## What I believe about engineering
 

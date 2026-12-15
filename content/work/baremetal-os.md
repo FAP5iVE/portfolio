@@ -1,6 +1,6 @@
 ---
 title: Baremetal OS
-summary: A small ARM64 kernel for QEMU with a timer-driven round-robin scheduler, a serial driver and four system calls, written as a pair project for the OPS411 university course.
+summary: A small ARM64 kernel for QEMU with a timer-driven round-robin scheduler, a serial driver and four system calls, written as a pair project for the Operating Systems module.
 kind: software
 status: archived
 year: 2026
@@ -11,7 +11,7 @@ draft: false
 ---
 ## What it is and why it exists
 
-A kernel is the part of an operating system that runs first, owns the hardware and lets other programs share it. This one was written from nothing, with no operating system underneath, as a pair project with Pukwani Banda for the university course OPS411, from February to April 2026. It targets 64-bit ARM and runs on QEMU's `virt` machine, a virtual computer, with a Cortex-A53 core and 128 MB of memory. It has only been written for QEMU, not for a real board.
+A kernel is the part of an operating system that runs first, owns the hardware and lets other programs share it. This one was written from nothing, with no operating system underneath, as a pair project with Pukwani Banda for the Operating Systems module (OPS411), from February to April 2026. It targets 64-bit ARM and runs on QEMU's `virt` machine, a virtual computer, with a Cortex-A53 core and 128 MB of memory. It has only been written for QEMU, not for a real board.
 
 ## What the kernel does today
 
@@ -57,7 +57,7 @@ These are limits of the code as submitted.
 
 ## My part
 
-We did the work together, from working out how the kernel should behave to writing the code. My laptop was misbehaving, so the coding and the pushes to Git all happened on Pukwani's laptop. That is why the history shows his name on nearly every commit, and mine on the first commit and on the merged pull requests. A Git history records who typed, not who thought of what, and this page makes no claim beyond that.
+The work was done together as a pair, from working out how the kernel should behave to writing the code. The Git history shows Pukwani's name on most commits and mine on the first commit and the merged pull requests. A Git history records who pushed, not who thought of what, and this page makes no claim beyond that.
 
 ## Status
 
